@@ -138,6 +138,44 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           </div>
 
+          {/* Shrift o'lchami */}
+          <div className="mt-4 p-4 bg-cyan-500/10 rounded-2xl border-2 border-cyan-500/20">
+            <p className="font-black text-cyan-100 text-base mb-2">Shrift O'lchami</p>
+            <div className="flex gap-2">
+              {([['sm', 'Kichik'], ['md', 'O\'rta'], ['lg', 'Katta']] as const).map(([v, label]) => {
+                const active = (settings.fontScale || 'md') === v;
+                return (
+                  <button
+                    key={v}
+                    onClick={() => { soundFx.pop(settings.soundEnabled); onUpdateSettings({ fontScale: v }); }}
+                    className={`flex-1 py-2.5 rounded-xl font-black text-sm cursor-pointer ${active ? 'bg-gradient-to-b from-lime-400 to-green-500 text-green-950' : 'bg-white/5 text-slate-300 border border-lime-400/20'}`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Progressni tiklash */}
+          <div className="mt-4 p-4 bg-red-500/10 rounded-2xl border-2 border-red-500/20 flex items-center justify-between gap-3">
+            <div>
+              <p className="font-black text-red-200 text-base">Progressni Tiklash</p>
+              <p className="text-xs font-semibold text-red-300/70">Barcha yulduz, nishon va yutuqlar o'chadi</p>
+            </div>
+            <button
+              onClick={() => {
+                if (confirm('Haqiqatan barcha progressni tiklamoqchimisiz? Bu qaytarib bo\'lmaydi.')) {
+                  Object.keys(localStorage).filter(k => k.startsWith('wondersparks_')).forEach(k => localStorage.removeItem(k));
+                  location.reload();
+                }
+              }}
+              className="bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-red-200 font-black text-sm px-4 py-2.5 rounded-xl cursor-pointer whitespace-nowrap min-h-[44px]"
+            >
+              Tiklash
+            </button>
+          </div>
+
           <div className="mt-6 pt-4 border-t-2 border-slate-100 flex justify-end">
             <button
               onClick={() => {

@@ -19,7 +19,9 @@ export const TrafficLightGame: React.FC<TrafficGameProps> = ({ onAddStars, setti
   const [phase, setPhase] = useState<Phase>('idle');
   const [round, setRound] = useState(0);
   const [reaction, setReaction] = useState<number | null>(null);
-  const [best, setBest] = useState<number | null>(null);
+  const [best, setBest] = useState<number | null>(() => {
+    try { const v = localStorage.getItem('wondersparks_traffic_best'); return v ? Number(v) : null; } catch { return null; }
+  });
   const [earned, setEarned] = useState(0);
 
   const timerRef = useRef<number | null>(null);
@@ -62,7 +64,11 @@ export const TrafficLightGame: React.FC<TrafficGameProps> = ({ onAddStars, setti
     if (phase === 'go') {
       const ms = Math.round(performance.now() - goTimeRef.current);
       setReaction(ms);
-      setBest(prev => (prev === null ? ms : Math.min(prev, ms)));
+      setBest(prev => {
+        const nb = prev === null ? ms : Math.min(prev, ms);
+        try { localStorage.setItem('wondersparks_traffic_best', String(nb)); } catch (e) {}
+        return nb;
+      });
       const reward = ms < 400 ? 3 : ms < 700 ? 2 : 1;
       setEarned(prev => prev + reward);
       onAddStars(reward);
@@ -86,7 +92,7 @@ export const TrafficLightGame: React.FC<TrafficGameProps> = ({ onAddStars, setti
     setPhase('idle');
     setRound(0);
     setReaction(null);
-    setBest(null);
+    try { const v = localStorage.getItem('wondersparks_traffic_best'); setBest(v ? Number(v) : null); } catch { setBest(null); }
     setEarned(0);
     soundFx.pop(settings.soundEnabled);
   };

@@ -191,18 +191,20 @@ export const KlubPage: React.FC<KlubPageProps> = ({
 
       {/* --- STATISTIKA --- */}
       {tab === 'stats' && (
-        <StatsView stars={stars} streak={streak} badges={badges} settings={settings} />
+        <StatsView stars={stars} gems={gems} streak={streak} badges={badges} settings={settings} />
       )}
     </div>
   );
 };
 
 // Statistika + Sertifikat
-const StatsView: React.FC<{ stars: number; streak: number; badges: Badge[]; settings: UserSettings }> = ({ stars, streak, badges }) => {
+const StatsView: React.FC<{ stars: number; gems: number; streak: number; badges: Badge[]; settings: UserSettings }> = ({ stars, gems, streak, badges }) => {
   const best = getStreak().best;
   const minutes = getMinutes();
   const lessons = (() => { try { return JSON.parse(localStorage.getItem('wondersparks_learning_progress') || '[]').length; } catch { return 0; } })();
+  const games = (() => { try { return JSON.parse(localStorage.getItem('wondersparks_activity') || '{}').gamesPlayed || 0; } catch { return 0; } })();
   const unlockedBadges = badges.filter(b => b.unlocked).length;
+  const [certName, setCertName] = useState('Bilimdon Qahramon');
 
   const stat = (icon: string, label: string, value: number | string, color: string) => (
     <div className="glass-card rounded-2xl p-4 flex flex-col gap-1">
@@ -233,7 +235,7 @@ const StatsView: React.FC<{ stars: number; streak: number; badges: Badge[]; sett
     ctx.fillText('Ushbu sertifikat quyidagi yosh izlanuvchiga', 500, 230);
     ctx.fillText('faol o\'qishi va yutuqlari uchun taqdim etiladi', 500, 275);
     ctx.fillStyle = '#a3f04d'; ctx.font = 'bold 60px Arial';
-    ctx.fillText('Bilimdon Qahramon', 500, 380);
+    ctx.fillText(certName || 'Bilimdon Qahramon', 500, 380);
     ctx.fillStyle = '#e6f5e0'; ctx.font = 'bold 28px Arial';
     ctx.fillText(`⭐ ${stars} yulduz    🔥 ${streak} kun seriya    🏅 ${unlockedBadges} nishon`, 500, 470);
     ctx.fillText(`📚 ${lessons} saboq    ⏱️ ${minutes} daqiqa`, 500, 515);
@@ -248,19 +250,28 @@ const StatsView: React.FC<{ stars: number; streak: number; badges: Badge[]; sett
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {stat('⭐', 'Umumiy Yulduz (XP)', stars, 'text-amber-300')}
+        {stat('💎', 'Tangalar', gems, 'text-cyan-300')}
         {stat('🔥', 'Kunlik Seriya', streak, 'text-orange-300')}
         {stat('🏆', 'Eng Uzun Seriya', best, 'text-lime-300')}
         {stat('📚', 'Tugatilgan Saboqlar', lessons, 'text-sky-300')}
+        {stat('🎮', 'O\'ynalgan O\'yinlar', games, 'text-violet-300')}
         {stat('🏅', 'Ochilgan Nishonlar', unlockedBadges, 'text-fuchsia-300')}
-        {stat('⏱️', 'Sarflangan Daqiqa', minutes, 'text-cyan-300')}
+        {stat('⏱️', 'Sarflangan Daqiqa', minutes, 'text-teal-300')}
       </div>
 
       <div className="glass-card rounded-3xl p-6 text-center space-y-3">
         <Award className="w-14 h-14 text-lime-400 mx-auto" />
         <h3 className="text-xl font-black text-white">Shaxsiy Sertifikatingiz</h3>
-        <p className="text-sm font-bold text-slate-400">Yutuqlaringiz aks etgan chiroyli sertifikatni yuklab oling va do'stlaringizga ko'rsating!</p>
+        <p className="text-sm font-bold text-slate-400">Ismingizni kiriting va yutuqlaringiz aks etgan chiroyli sertifikatni yuklab oling!</p>
+        <input
+          value={certName}
+          onChange={(e) => setCertName(e.target.value)}
+          maxLength={24}
+          placeholder="Ismingiz"
+          className="w-full max-w-xs mx-auto block bg-black/30 border border-lime-400/30 rounded-2xl px-4 py-3 text-center font-black text-white focus:outline-none focus:ring-2 focus:ring-lime-400"
+        />
         <button onClick={downloadCertificate} className="ws-neon-btn inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-black cursor-pointer">
           <Download className="w-5 h-5" /> Sertifikatni Yuklab Olish
         </button>

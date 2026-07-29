@@ -71,6 +71,7 @@ export interface UserSettings {
   calmMode: boolean;
   highContrast: boolean;
   dyslexicFont: boolean;
+  fontScale?: 'sm' | 'md' | 'lg';
 }
 
 export interface CuriosityFact {

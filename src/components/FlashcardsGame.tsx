@@ -20,16 +20,43 @@ const WORDS = [
   { uz: 'Suv', en: 'Water', emoji: '💧' },
   { uz: 'Daraxt', en: 'Tree', emoji: '🌳' },
   { uz: 'Gul', en: 'Flower', emoji: '🌸' },
-  { uz: "It", en: 'Dog', emoji: '🐶' },
+  { uz: 'It', en: 'Dog', emoji: '🐶' },
   { uz: 'Uy', en: 'House', emoji: '🏠' },
+  { uz: 'Baliq', en: 'Fish', emoji: '🐟' },
+  { uz: 'Qush', en: 'Bird', emoji: '🐦' },
+  { uz: 'Oy', en: 'Moon', emoji: '🌙' },
+  { uz: 'Bulut', en: 'Cloud', emoji: '☁️' },
+  { uz: 'Non', en: 'Bread', emoji: '🍞' },
+  { uz: 'Sut', en: 'Milk', emoji: '🥛' },
+  { uz: 'Mashina', en: 'Car', emoji: '🚗' },
+  { uz: 'Koptok', en: 'Ball', emoji: '⚽' },
+  { uz: 'Qalam', en: 'Pencil', emoji: '✏️' },
+  { uz: 'Soat', en: 'Clock', emoji: '🕐' },
+  { uz: 'Ari', en: 'Bee', emoji: '🐝' },
+  { uz: 'Fil', en: 'Elephant', emoji: '🐘' },
+  { uz: 'Sher', en: 'Lion', emoji: '🦁' },
+  { uz: 'Banan', en: 'Banana', emoji: '🍌' },
+  { uz: 'Uzum', en: 'Grape', emoji: '🍇' },
+  { uz: 'Qor', en: 'Snow', emoji: '❄️' },
+  { uz: 'Olov', en: 'Fire', emoji: '🔥' },
+  { uz: 'Kalit', en: 'Key', emoji: '🔑' },
+  { uz: 'Sovg\'a', en: 'Gift', emoji: '🎁' },
+  { uz: 'Yurak', en: 'Heart', emoji: '❤️' },
 ];
 
 export const FlashcardsGame: React.FC<Props> = ({ onAddStars, settings }) => {
+  const [order, setOrder] = useState<number[]>(() => WORDS.map((_, i) => i));
   const [idx, setIdx] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [done, setDone] = useState(false);
 
-  const card = WORDS[idx];
+  const card = WORDS[order[idx]];
+
+  const shuffle = () => {
+    soundFx.pop(settings.soundEnabled);
+    setOrder([...WORDS.map((_, i) => i)].sort(() => Math.random() - 0.5));
+    setIdx(0); setFlipped(false); setDone(false);
+  };
 
   const next = () => {
     if (idx + 1 >= WORDS.length) {
@@ -103,6 +130,9 @@ export const FlashcardsGame: React.FC<Props> = ({ onAddStars, settings }) => {
         <div className="flex items-center justify-center gap-3">
           <button onClick={() => speakText(card.en, true)} className="inline-flex items-center gap-2 bg-teal-500/15 border border-teal-400/40 text-teal-300 font-black text-sm px-4 py-2.5 rounded-2xl cursor-pointer min-h-[44px]">
             <Volume2 className="w-4 h-4" /> Tinglash
+          </button>
+          <button onClick={shuffle} className="inline-flex items-center gap-2 bg-purple-500/15 border border-purple-400/40 text-purple-300 font-black text-sm px-4 py-2.5 rounded-2xl cursor-pointer min-h-[44px]">
+            <RotateCcw className="w-4 h-4" /> Aralashtirish
           </button>
         </div>
 

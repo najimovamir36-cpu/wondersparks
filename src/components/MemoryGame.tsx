@@ -11,7 +11,10 @@ interface Props {
   settings: UserSettings;
 }
 
-const EMOJIS = ['🦁', '🐸', '🐬', '🦋', '🌈', '🚀', '🍓', '⭐'];
+const ALL_EMOJIS = ['🦁', '🐸', '🐬', '🦋', '🌈', '🚀', '🍓', '⭐'];
+
+type Diff = 'easy' | 'hard';
+const PAIRS: Record<Diff, number> = { easy: 6, hard: 8 };
 
 interface Card {
   id: number;
@@ -20,8 +23,9 @@ interface Card {
   matched: boolean;
 }
 
-function newDeck(): Card[] {
-  const pairs = [...EMOJIS, ...EMOJIS];
+function newDeck(diff: Diff): Card[] {
+  const set = ALL_EMOJIS.slice(0, PAIRS[diff]);
+  const pairs = [...set, ...set];
   return pairs
     .map((emoji, i) => ({ id: i, emoji, flipped: false, matched: false }))
     .sort(() => Math.random() - 0.5)
@@ -29,17 +33,34 @@ function newDeck(): Card[] {
 }
 
 export const MemoryGame: React.FC<Props> = ({ onAddStars, settings }) => {
-  const [cards, setCards] = useState<Card[]>(() => newDeck());
+  const [diff, setDiff] = useState<Diff>('easy');
+  const [cards, setCards] = useState<Card[]>(() => newDeck('easy'));
   const [flipped, setFlipped] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [best, setBest] = useState<number | null>(() => {
+    try { const v = localStorage.getItem('wondersparks_memory_best_easy'); return v ? Number(v) : null; } catch { return null; }
+  });
 
+  const totalPairs = PAIRS[diff];
   const matchedCount = cards.filter(c => c.matched).length;
   const won = matchedCount === cards.length;
 
+  const loadBest = (d: Diff) => {
+    try { const v = localStorage.getItem(`wondersparks_memory_best_${d}`); setBest(v ? Number(v) : null); } catch { setBest(null); }
+  };
+
+  const setDifficulty = (d: Diff) => {
+    soundFx.pop(settings.soundEnabled);
+    setDiff(d);
+    setCards(newDeck(d));
+    setFlipped([]); setMoves(0); setBusy(false);
+    loadBest(d);
+  };
+
   const reset = () => {
     soundFx.pop(settings.soundEnabled);
-    setCards(newDeck());
+    setCards(newDeck(diff));
     setFlipped([]);
     setMoves(0);
     setBusy(false);
@@ -65,8 +86,17 @@ export const MemoryGame: React.FC<Props> = ({ onAddStars, settings }) => {
           const after = next.filter(c => c.matched).length + 2;
           if (after === next.length) {
             recordGamePlayed();
-            onAddStars(12);
+            onAddStars(diff === 'hard' ? 16 : 12);
             soundFx.fanfare(settings.soundEnabled);
+            const finalMoves = moves + 1;
+            try {
+              const key = `wondersparks_memory_best_${diff}`;
+              const prevBest = Number(localStorage.getItem(key) || '0');
+              if (!prevBest || finalMoves < prevBest) {
+                localStorage.setItem(key, String(finalMoves));
+                setBest(finalMoves);
+              }
+            } catch (e) {}
             try { confetti({ particleCount: 130, spread: 90, origin: { y: 0.6 } }); } catch (e) {}
           }
         }, 350);
@@ -97,11 +127,27 @@ export const MemoryGame: React.FC<Props> = ({ onAddStars, settings }) => {
       </div>
 
       <div className="glass-card rounded-3xl p-6 shadow-xl space-y-5">
-        <div className="flex items-center justify-between">
+        {/* Qiyinlik tanlash */}
+        <div className="flex items-center justify-center gap-2">
+          {(['easy', 'hard'] as Diff[]).map(d => (
+            <button
+              key={d}
+              onClick={() => setDifficulty(d)}
+              className={`px-4 py-2 rounded-xl font-black text-xs cursor-pointer min-h-[40px] ${
+                diff === d ? 'bg-gradient-to-b from-lime-400 to-green-500 text-green-950' : 'bg-white/5 text-slate-300 border border-lime-400/20'
+              }`}
+            >
+              {d === 'easy' ? 'Oson (6)' : 'Qiyin (8)'}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center justify-between flex-wrap gap-2">
           <span className="inline-flex items-center gap-1.5 bg-amber-500/15 border border-amber-400/40 text-amber-300 font-black text-sm px-4 py-2 rounded-2xl">
-            <Trophy className="w-5 h-5" /> Juftlik: {matchedCount / 2} / {EMOJIS.length}
+            <Trophy className="w-5 h-5" /> Juftlik: {matchedCount / 2} / {totalPairs}
           </span>
           <span className="text-sm font-black text-slate-300">Harakatlar: {moves}</span>
+          {best !== null && <span className="text-sm font-black text-lime-300">🏆 Eng yaxshi: {best}</span>}
           <button onClick={reset} className="flex items-center gap-1.5 bg-white/5 hover:bg-lime-400/10 text-slate-100 font-black text-xs px-3.5 py-2 rounded-2xl border border-lime-400/20 cursor-pointer min-h-[44px]">
             <RotateCcw className="w-4 h-4" /> Qayta
           </button>

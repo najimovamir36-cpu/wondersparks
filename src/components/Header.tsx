@@ -58,12 +58,15 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Center/Right Stats & Actions */}
         <div className="flex items-center gap-2 sm:gap-2.5">
-          {/* Curiosity Level Badge */}
+          {/* Curiosity Level Badge + XP progress */}
           <div className="hidden lg:flex items-center gap-2 bg-lime-400/10 border border-lime-400/30 rounded-2xl px-3 py-1.5 shadow-sm">
             <Zap className="w-5 h-5 text-lime-400" />
-            <div>
+            <div className="min-w-[92px]">
               <p className="text-[10px] font-black uppercase text-lime-300 tracking-wider">{curiosityLevel}-Daraja</p>
-              <p className="text-xs font-black text-slate-100">Bilimdon Izlanuvchi</p>
+              <div className="w-full bg-black/40 h-1.5 rounded-full overflow-hidden border border-lime-400/20 my-0.5">
+                <div className="h-full bg-gradient-to-r from-lime-400 to-green-500 rounded-full" style={{ width: `${(stars % 10) * 10}%` }} />
+              </div>
+              <p className="text-[9px] font-bold text-slate-400">{10 - (stars % 10)} XP keyingi darajagacha</p>
             </div>
           </div>
 

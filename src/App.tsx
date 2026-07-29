@@ -113,7 +113,9 @@ export default function App() {
   return (
     <div className={`ws-app-bg min-h-screen text-slate-100 selection:bg-lime-400/30 font-sans ${
       settings.highContrast ? 'contrast-125' : ''
-    } ${settings.dyslexicFont ? 'tracking-wider leading-relaxed font-mono' : ''}`}>
+    } ${settings.dyslexicFont ? 'tracking-wider leading-relaxed font-mono' : ''} ${
+      settings.fontScale === 'lg' ? 'text-[1.12em]' : settings.fontScale === 'sm' ? 'text-[0.92em]' : ''
+    }`}>
 
       {/* Top Bar Header */}
       <Header

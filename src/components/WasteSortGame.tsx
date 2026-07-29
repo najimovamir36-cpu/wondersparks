@@ -65,6 +65,9 @@ export const WasteSortGame: React.FC<WasteGameProps> = ({ onAddStars, settings }
   const [correctBin, setCorrectBin] = useState<BinId | null>(null);
   const [picked, setPicked] = useState(false); // sensorli ekran uchun: chiqindi "olindi"mi
   const [finished, setFinished] = useState(false);
+  const [best, setBest] = useState<number>(() => {
+    try { return Number(localStorage.getItem('wondersparks_waste_best') || '0'); } catch { return 0; }
+  });
 
   const current = items[index];
   const total = items.length;
@@ -113,6 +116,9 @@ export const WasteSortGame: React.FC<WasteGameProps> = ({ onAddStars, settings }
     setFinished(true);
     recordGamePlayed();
     soundFx.fanfare(settings.soundEnabled);
+    try {
+      if (finalScore > best) { localStorage.setItem('wondersparks_waste_best', String(finalScore)); setBest(finalScore); }
+    } catch (e) {}
     // Barcha chiqindilar to'g'ri saralansa qo'shimcha mukofot
     if (finalScore === total) {
       onAddStars(6);
@@ -150,6 +156,7 @@ export const WasteSortGame: React.FC<WasteGameProps> = ({ onAddStars, settings }
           <span className="inline-flex items-center gap-1.5 bg-amber-500/15 border-2 border-amber-300 text-amber-100 font-black text-sm px-4 py-2 rounded-2xl">
             <Trophy className="w-5 h-5 text-amber-600" /> Ball: {score} / {total}
           </span>
+          {best > 0 && <span className="text-xs font-black text-lime-300 whitespace-nowrap">🏆 {best}/{total}</span>}
           <div className="flex-1 max-w-xs">
             <div className="w-full bg-emerald-500/15 h-3 rounded-full overflow-hidden border border-emerald-200">
               <motion.div

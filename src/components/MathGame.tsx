@@ -17,17 +17,20 @@ interface Q {
   options: number[];
 }
 
+type Diff = 'easy' | 'medium' | 'hard';
 const TOTAL = 10;
+const RANGE: Record<Diff, number> = { easy: 5, medium: 10, hard: 12 };
 
-function makeQuestion(): Q {
-  const ops = ['+', '-', '×'];
+function makeQuestion(diff: Diff): Q {
+  const ops = diff === 'easy' ? ['+', '-'] : ['+', '-', '×'];
   const op = ops[Math.floor(Math.random() * ops.length)];
-  let a = Math.floor(Math.random() * 10) + 1;
-  let b = Math.floor(Math.random() * 10) + 1;
+  const max = RANGE[diff];
+  let a = Math.floor(Math.random() * max) + 1;
+  let b = Math.floor(Math.random() * max) + 1;
   let answer: number;
   if (op === '+') answer = a + b;
   else if (op === '-') { if (b > a) [a, b] = [b, a]; answer = a - b; }
-  else { a = Math.floor(Math.random() * 5) + 1; b = Math.floor(Math.random() * 5) + 1; answer = a * b; }
+  else { const m = diff === 'hard' ? 9 : 5; a = Math.floor(Math.random() * m) + 1; b = Math.floor(Math.random() * m) + 1; answer = a * b; }
   const opts = new Set<number>([answer]);
   while (opts.size < 4) {
     const delta = Math.floor(Math.random() * 7) - 3;
@@ -38,13 +41,23 @@ function makeQuestion(): Q {
 }
 
 export const MathGame: React.FC<Props> = ({ onAddStars, settings }) => {
+  const [diff, setDiff] = useState<Diff>('easy');
   const [round, setRound] = useState(0);
   const [score, setScore] = useState(0);
-  const [q, setQ] = useState<Q>(() => makeQuestion());
+  const [q, setQ] = useState<Q>(() => makeQuestion('easy'));
   const [picked, setPicked] = useState<number | null>(null);
   const [finished, setFinished] = useState(false);
+  const [best, setBest] = useState<number>(() => {
+    try { return Number(localStorage.getItem('wondersparks_math_best') || '0'); } catch { return 0; }
+  });
 
   const progress = useMemo(() => Math.round((round / TOTAL) * 100), [round]);
+
+  const setDifficulty = (d: Diff) => {
+    soundFx.pop(settings.soundEnabled);
+    setDiff(d);
+    setRound(0); setScore(0); setQ(makeQuestion(d)); setPicked(null); setFinished(false);
+  };
 
   const pick = (v: number) => {
     if (picked !== null) return;
@@ -58,13 +71,16 @@ export const MathGame: React.FC<Props> = ({ onAddStars, settings }) => {
       if (nextRound >= TOTAL) {
         setFinished(true);
         recordGamePlayed();
-        const reward = (score + (correct ? 1 : 0)) * 2;
-        onAddStars(reward);
+        const finalScore = score + (correct ? 1 : 0);
+        onAddStars(finalScore * 2);
+        try {
+          if (finalScore > best) { localStorage.setItem('wondersparks_math_best', String(finalScore)); setBest(finalScore); }
+        } catch (e) {}
         soundFx.fanfare(settings.soundEnabled);
         try { confetti({ particleCount: 120, spread: 85, origin: { y: 0.6 } }); } catch (e) {}
       } else {
         setRound(nextRound);
-        setQ(makeQuestion());
+        setQ(makeQuestion(diff));
         setPicked(null);
       }
     }, 650);
@@ -72,7 +88,7 @@ export const MathGame: React.FC<Props> = ({ onAddStars, settings }) => {
 
   const reset = () => {
     soundFx.pop(settings.soundEnabled);
-    setRound(0); setScore(0); setQ(makeQuestion()); setPicked(null); setFinished(false);
+    setRound(0); setScore(0); setQ(makeQuestion(diff)); setPicked(null); setFinished(false);
   };
 
   return (
@@ -91,6 +107,22 @@ export const MathGame: React.FC<Props> = ({ onAddStars, settings }) => {
       </div>
 
       <div className="glass-card rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
+        {/* Qiyinlik */}
+        <div className="flex items-center justify-center gap-2 flex-wrap">
+          {(['easy', 'medium', 'hard'] as Diff[]).map(d => (
+            <button
+              key={d}
+              onClick={() => setDifficulty(d)}
+              className={`px-4 py-2 rounded-xl font-black text-xs cursor-pointer min-h-[40px] ${
+                diff === d ? 'bg-gradient-to-b from-lime-400 to-green-500 text-green-950' : 'bg-white/5 text-slate-300 border border-lime-400/20'
+              }`}
+            >
+              {d === 'easy' ? 'Oson' : d === 'medium' ? 'O\'rta' : 'Qiyin'}
+            </button>
+          ))}
+          <span className="text-xs font-black text-lime-300 ml-1">🏆 Rekord: {best}</span>
+        </div>
+
         <div className="flex items-center justify-between gap-4">
           <span className="inline-flex items-center gap-1.5 bg-amber-500/15 border border-amber-400/40 text-amber-300 font-black text-sm px-4 py-2 rounded-2xl">
             Ball: {score} / {TOTAL}
