@@ -1,0 +1,6 @@
+{
+  "name": "WonderSparks: Child Learning & Curiosity World",
+  "description": "An interactive, gamified learning platform built on child psychology. Features Sparky the Curiosity AI, Wonder Lab, Sound Studio, Space Explorer, Magic Stories, star badges, zero punishments, and joyful micro-interactions.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
