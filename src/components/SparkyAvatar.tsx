@@ -52,9 +52,9 @@ export const SparkyAvatar: React.FC<SparkyAvatarProps> = ({
           initial={{ scale: 0, y: 10, opacity: 0 }}
           animate={{ scale: 1, y: 0, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-          className="absolute -top-16 z-20 bg-white border-4 border-amber-400 rounded-2xl px-4 py-2 shadow-lg max-w-xs text-center"
+          className="absolute -top-16 z-20 glass-card rounded-2xl px-4 py-2 shadow-lg max-w-xs text-center"
         >
-          <p className="text-amber-950 font-black text-sm md:text-base leading-tight">
+          <p className="text-amber-100 font-black text-sm md:text-base leading-tight">
             {speechBubble}
           </p>
           <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-0 h-0 border-l-8 border-l-transparent border-r-8 border-r-transparent border-t-8 border-t-amber-400" />

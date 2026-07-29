@@ -64,21 +64,21 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({ onAddStars, settings
   return (
     <div className="space-y-8 pb-24">
       {/* Explorer Header */}
-      <div className="bg-gradient-to-r from-indigo-300 via-purple-300 to-blue-300 border-4 border-indigo-400 rounded-3xl p-6 md:p-8 shadow-xl text-indigo-950 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="glass-card border rounded-3xl p-6 md:p-8 shadow-xl text-slate-100 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-left">
-          <span className="inline-flex items-center gap-1.5 bg-white/80 border border-indigo-400 rounded-full px-3.5 py-1 text-xs font-black uppercase text-indigo-900">
+          <span className="inline-flex items-center gap-1.5 bg-black/30 border border-indigo-400 rounded-full px-3.5 py-1 text-xs font-black uppercase text-indigo-200">
             <Compass className="w-4 h-4 text-indigo-600" /> Interaktiv Ilmiy Sayohat
           </span>
           <h2 className="text-3xl md:text-4xl font-black">
             Koinot, Tabiat va Tajribalar
           </h2>
-          <p className="text-sm md:text-base font-bold text-indigo-900 max-w-xl">
+          <p className="text-sm md:text-base font-bold text-slate-300 max-w-xl">
             Koinot sayyoralarini o'rganing, hayvonlarning ovozli sirlarini eshiting va qiziqarli rang tajribalarini o'tkazing!
           </p>
         </div>
 
         {/* Tab Buttons */}
-        <div className="flex flex-wrap gap-2 bg-white/90 p-2 rounded-2xl border-2 border-indigo-300 shadow-sm">
+        <div className="flex flex-wrap gap-2 bg-black/30 p-2 rounded-2xl border-2 border-indigo-300 shadow-sm">
           <button
             onClick={() => {
               soundFx.pop(settings.soundEnabled);
@@ -87,7 +87,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({ onAddStars, settings
             className={`px-4 py-2 rounded-xl font-black text-xs md:text-sm cursor-pointer min-h-[44px] flex items-center gap-1.5 ${
               activeTab === 'space'
                 ? 'bg-indigo-500 text-white shadow-sm'
-                : 'text-indigo-950 hover:bg-indigo-100'
+                : 'text-indigo-100 hover:bg-indigo-500/15'
             }`}
           >
             <Globe className="w-4 h-4" /> Koinot
@@ -100,7 +100,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({ onAddStars, settings
             className={`px-4 py-2 rounded-xl font-black text-xs md:text-sm cursor-pointer min-h-[44px] flex items-center gap-1.5 ${
               activeTab === 'animals'
                 ? 'bg-amber-500 text-white shadow-sm'
-                : 'text-amber-950 hover:bg-amber-100'
+                : 'text-amber-100 hover:bg-amber-500/15'
             }`}
           >
             <Compass className="w-4 h-4" /> Hayvonlar
@@ -113,7 +113,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({ onAddStars, settings
             className={`px-4 py-2 rounded-xl font-black text-xs md:text-sm cursor-pointer min-h-[44px] flex items-center gap-1.5 ${
               activeTab === 'experiments'
                 ? 'bg-emerald-500 text-white shadow-sm'
-                : 'text-emerald-950 hover:bg-emerald-100'
+                : 'text-emerald-100 hover:bg-emerald-500/15'
             }`}
           >
             <Sparkles className="w-4 h-4" /> Tajribalar
@@ -209,7 +209,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({ onAddStars, settings
                   <motion.button
                     whileTap={{ scale: 0.95 }}
                     onClick={handleTestGravity}
-                    className="w-full bg-amber-400 hover:bg-amber-500 text-amber-950 font-black py-3 px-4 rounded-xl shadow-[0_3px_0_#b45309] active:translate-y-1 active:shadow-none transition-all text-sm cursor-pointer min-h-[48px]"
+                    className="w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-black py-3 px-4 rounded-xl shadow-[0_3px_0_#b45309] active:translate-y-1 active:shadow-none transition-all text-sm cursor-pointer min-h-[48px]"
                   >
                     {currentPlanet.name.split(' ')[0]} da Sakrab Ko'rish 🚀
                   </motion.button>
@@ -226,6 +226,9 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({ onAddStars, settings
           {ANIMALS_DATA.map((animal, idx) => (
             <motion.div
               key={idx}
+              initial={settings.calmMode ? false : { opacity: 0, y: 20, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.3, delay: settings.calmMode ? 0 : idx * 0.06 }}
               whileHover={{ scale: 1.03, y: -4 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => handleAnimalClick(idx, animal.freq)}
@@ -233,24 +236,39 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({ onAddStars, settings
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-5xl">{animal.name.split(' ')[animal.name.split(' ').length - 1]}</span>
-                  <span className="bg-white/80 border text-xs font-black px-3 py-1 rounded-full">
+                  <motion.span
+                    className="text-5xl inline-block select-none"
+                    style={{ transformOrigin: 'bottom center' }}
+                    animate={
+                      activeAnimal === idx && !settings.calmMode
+                        ? { y: [0, -14, 0], rotate: [0, -14, 14, 0], scale: [1, 1.18, 1] }
+                        : { y: 0, rotate: 0, scale: 1 }
+                    }
+                    transition={
+                      activeAnimal === idx && !settings.calmMode
+                        ? { repeat: Infinity, duration: 0.6, ease: 'easeInOut' }
+                        : { duration: 0.3 }
+                    }
+                  >
+                    {animal.name.split(' ')[animal.name.split(' ').length - 1]}
+                  </motion.span>
+                  <span className="bg-black/30 border text-xs font-black px-3 py-1 rounded-full">
                     {animal.sound}
                   </span>
                 </div>
 
-                <h4 className="text-2xl font-black text-slate-900 mb-2">
+                <h4 className="text-2xl font-black text-slate-100 mb-2">
                   {animal.name}
                 </h4>
 
-                <p className="text-xs font-bold leading-relaxed text-slate-800">
+                <p className="text-xs font-bold leading-relaxed text-slate-200">
                   "{animal.funFact}"
                 </p>
               </div>
 
               <div className="mt-4 pt-3 border-t border-black/10 flex items-center justify-between text-xs font-black">
-                <span className="text-emerald-800">✨ Harakat: {animal.action}</span>
-                <span className="p-2 bg-white rounded-full shadow-sm"><Volume2 className="w-4 h-4" /></span>
+                <span className="text-emerald-300">✨ Harakat: {animal.action}</span>
+                <span className="p-2 bg-black/30 rounded-full shadow-sm"><Volume2 className="w-4 h-4" /></span>
               </div>
             </motion.div>
           ))}
@@ -261,21 +279,21 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({ onAddStars, settings
       {activeTab === 'experiments' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Experiment 1: Liquid Color Mixer */}
-          <div className="bg-white border-4 border-emerald-300 rounded-3xl p-6 shadow-xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-950 text-xs font-black px-3 py-1 rounded-full border border-emerald-300">
+          <div className="glass-card rounded-3xl p-6 shadow-xl space-y-4">
+            <span className="inline-flex items-center gap-1.5 bg-emerald-500/15 text-emerald-100 text-xs font-black px-3 py-1 rounded-full border border-emerald-300">
               <Zap className="w-4 h-4 text-emerald-600" /> Kimyoviy Ranglar Laboratoriyasi
             </span>
 
-            <h3 className="text-2xl font-black text-slate-900">
+            <h3 className="text-2xl font-black text-slate-100">
               Ranglarni Aralashtirish Laboratoriyasi 🎨
             </h3>
-            <p className="text-xs font-bold text-slate-600">
+            <p className="text-xs font-bold text-slate-400">
               Ikkita asosiy rangni tanlang va ular sehrli tarzda qaysi rangga aylanishini ko'ring!
             </p>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-black uppercase text-slate-700 mb-1">1-Rang Idishi:</label>
+                <label className="block text-xs font-black uppercase text-slate-300 mb-1">1-Rang Idishi:</label>
                 <div className="flex gap-2">
                   {(['red', 'blue', 'yellow'] as const).map(c => (
                     <button
@@ -292,7 +310,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({ onAddStars, settings
               </div>
 
               <div>
-                <label className="block text-xs font-black uppercase text-slate-700 mb-1">2-Rang Idishi:</label>
+                <label className="block text-xs font-black uppercase text-slate-300 mb-1">2-Rang Idishi:</label>
                 <div className="flex gap-2">
                   {(['red', 'blue', 'yellow'] as const).map(c => (
                     <button
@@ -317,15 +335,15 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({ onAddStars, settings
           </div>
 
           {/* Experiment 2: Photosynthesis Plant Simulator */}
-          <div className="bg-gradient-to-br from-emerald-50 via-teal-50 to-green-100 border-4 border-emerald-300 rounded-3xl p-6 shadow-xl space-y-4">
-            <span className="inline-flex items-center gap-1.5 bg-emerald-200 text-emerald-950 text-xs font-black px-3 py-1 rounded-full border border-emerald-300">
+          <div className="glass-card border-4 border-emerald-300 rounded-3xl p-6 shadow-xl space-y-4">
+            <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-100 text-xs font-black px-3 py-1 rounded-full border border-emerald-300">
               <SunIcon className="w-4 h-4 text-emerald-700" /> Botanika Laboratoriyasi
             </span>
 
-            <h3 className="text-2xl font-black text-emerald-950">
+            <h3 className="text-2xl font-black text-emerald-100">
               Fotosintez va O'simlik Laboratoriyasi 🌿
             </h3>
-            <p className="text-xs font-bold text-emerald-800">
+            <p className="text-xs font-bold text-emerald-300">
               O'simlikka quyosh nuri va suv bering va u kislorod va shirin mevalar yetishtirishini kuzating!
             </p>
 
@@ -333,7 +351,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({ onAddStars, settings
               <button
                 onClick={() => setSunlight(prev => !prev)}
                 className={`flex-1 py-3 px-4 rounded-2xl border-3 font-black text-sm flex items-center justify-center gap-2 cursor-pointer transition-all min-h-[50px] ${
-                  sunlight ? 'bg-amber-400 border-amber-500 text-amber-950 shadow-md' : 'bg-white border-amber-300 text-amber-950'
+                  sunlight ? 'bg-amber-400 border-amber-500 text-amber-100 shadow-md' : 'bg-white/5 border-lime-400/20 text-amber-100'
                 }`}
               >
                 <SunIcon className="w-5 h-5" /> Quyosh {sunlight ? 'BOR ☀️' : 'YO\'Q'}
@@ -342,7 +360,7 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({ onAddStars, settings
               <button
                 onClick={() => setWater(prev => !prev)}
                 className={`flex-1 py-3 px-4 rounded-2xl border-3 font-black text-sm flex items-center justify-center gap-2 cursor-pointer transition-all min-h-[50px] ${
-                  water ? 'bg-cyan-400 border-cyan-500 text-cyan-950 shadow-md' : 'bg-white border-cyan-300 text-cyan-950'
+                  water ? 'bg-cyan-400 border-cyan-500 text-cyan-100 shadow-md' : 'bg-white/5 border-lime-400/20 text-cyan-100'
                 }`}
               >
                 <Droplets className="w-5 h-5" /> Suv {water ? 'BOR 💧' : 'YO\'Q'}
@@ -350,12 +368,12 @@ export const ExplorerPage: React.FC<ExplorerPageProps> = ({ onAddStars, settings
             </div>
 
             {/* Plant Stage */}
-            <div className="bg-white border-2 border-emerald-300 rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-3 min-h-[160px]">
+            <div className="glass-card rounded-2xl p-6 flex flex-col items-center justify-center text-center space-y-3 min-h-[160px]">
               <div className="text-7xl animate-pulse">
                 {sunlight && water ? '🫐🌳🍓' : sunlight ? '🌿☀️' : water ? '🌱💧' : '🌱'}
               </div>
 
-              <p className="text-sm font-black text-emerald-950">
+              <p className="text-sm font-black text-emerald-100">
                 {sunlight && water
                   ? '🎉 Fotosintez Muvaffaqiyatli! O\'simligingiz shirin mevalar va toza kislorod ishlab chiqardi! 🍓💨'
                   : 'Sehrli mevalar o\'sishi uchun ham Quyosh ☀️ ham Suv 💧 ulashing!'}

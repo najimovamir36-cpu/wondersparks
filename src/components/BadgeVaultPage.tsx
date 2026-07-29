@@ -68,21 +68,21 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
   return (
     <div className="space-y-8 pb-24">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-yellow-300 via-amber-300 to-orange-300 border-4 border-yellow-400 rounded-3xl p-6 md:p-8 shadow-xl text-amber-950 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="glass-card border rounded-3xl p-6 md:p-8 shadow-xl text-slate-100 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-left">
-          <span className="inline-flex items-center gap-1.5 bg-white/80 border border-yellow-400 rounded-full px-3.5 py-1 text-xs font-black uppercase text-amber-900">
+          <span className="inline-flex items-center gap-1.5 bg-black/30 border border-yellow-400 rounded-full px-3.5 py-1 text-xs font-black uppercase text-amber-200">
             <Trophy className="w-4 h-4 text-amber-600" /> Yulduzlar va Nishonlar Xazinasi
           </span>
           <h2 className="text-3xl md:text-4xl font-black">
             Yulduzli Nishonlar va Sparky Kiyim xonasi 🏆
           </h2>
-          <p className="text-sm md:text-base font-bold text-amber-900 max-w-xl">
+          <p className="text-sm md:text-base font-bold text-slate-300 max-w-xl">
             Barcha qozongan yutuqlaringizni ko'ring, shaxsiy stiker nishonlarini yarating va Sparky ga sarguzasht bosh кийимlarini кийдиринг!
           </p>
         </div>
 
         {/* Tab Controls */}
-        <div className="flex flex-wrap gap-2 bg-white/90 p-2 rounded-2xl border-2 border-amber-300 shadow-sm">
+        <div className="flex flex-wrap gap-2 bg-black/30 p-2 rounded-2xl border-2 border-amber-300 shadow-sm">
           <button
             onClick={() => {
               soundFx.pop(settings.soundEnabled);
@@ -90,8 +90,8 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
             }}
             className={`px-4 py-2 rounded-xl font-black text-xs md:text-sm cursor-pointer min-h-[44px] flex items-center gap-1.5 ${
               activeTab === 'badges'
-                ? 'bg-amber-400 text-amber-950 shadow-sm'
-                : 'text-amber-950 hover:bg-amber-100'
+                ? 'bg-amber-400 text-amber-100 shadow-sm'
+                : 'text-amber-100 hover:bg-amber-500/15'
             }`}
           >
             <Trophy className="w-4 h-4 text-amber-700" /> Nishonlar ({badges.filter(b => b.unlocked).length + customBadges.length})
@@ -103,8 +103,8 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
             }}
             className={`px-4 py-2 rounded-xl font-black text-xs md:text-sm cursor-pointer min-h-[44px] flex items-center gap-1.5 ${
               activeTab === 'designer'
-                ? 'bg-amber-400 text-amber-950 shadow-sm'
-                : 'text-amber-950 hover:bg-amber-100'
+                ? 'bg-amber-400 text-amber-100 shadow-sm'
+                : 'text-amber-100 hover:bg-amber-500/15'
             }`}
           >
             <Award className="w-4 h-4 text-amber-700" /> Stiker Yaratish
@@ -116,8 +116,8 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
             }}
             className={`px-4 py-2 rounded-xl font-black text-xs md:text-sm cursor-pointer min-h-[44px] flex items-center gap-1.5 ${
               activeTab === 'wardrobe'
-                ? 'bg-amber-400 text-amber-950 shadow-sm'
-                : 'text-amber-950 hover:bg-amber-100'
+                ? 'bg-amber-400 text-amber-100 shadow-sm'
+                : 'text-amber-100 hover:bg-amber-500/15'
             }`}
           >
             <Shirt className="w-4 h-4 text-amber-700" /> Sparky Kiyim xonasi
@@ -129,9 +129,12 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
       {activeTab === 'badges' && (
         <div className="space-y-6">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            {badges.map((b) => (
+            {badges.map((b, idx) => (
               <motion.div
                 key={b.id}
+                initial={settings.calmMode ? false : { opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.3, delay: settings.calmMode ? 0 : idx * 0.05 }}
                 whileHover={{ scale: 1.05, y: -4 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => {
@@ -141,12 +144,16 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
                 className={`p-5 rounded-3xl border-4 text-center cursor-pointer transition-all flex flex-col items-center justify-between min-h-[170px] ${
                   b.unlocked
                     ? `${b.color} shadow-lg shadow-amber-900/10`
-                    : 'bg-slate-100 border-slate-300 text-slate-400 opacity-60'
+                    : 'bg-slate-500/15 border-slate-300 text-slate-400 opacity-60'
                 }`}
               >
-                <div className="text-5xl my-2 filter drop-shadow-md">
+                <motion.div
+                  className="text-5xl my-2 filter drop-shadow-md"
+                  animate={b.unlocked && !settings.calmMode ? { rotate: [0, -8, 8, 0] } : {}}
+                  transition={b.unlocked && !settings.calmMode ? { repeat: Infinity, duration: 2.5, repeatDelay: 1.5 } : {}}
+                >
                   {b.unlocked ? b.icon : '🔒'}
-                </div>
+                </motion.div>
                 <div>
                   <h4 className="font-black text-sm leading-tight">{b.title}</h4>
                   <p className="text-[10px] font-bold mt-1">
@@ -161,12 +168,12 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
               <motion.div
                 key={cb.id}
                 whileHover={{ scale: 1.05 }}
-                className="p-5 rounded-3xl border-4 border-amber-400 bg-gradient-to-br from-amber-200 via-yellow-200 to-orange-200 text-amber-950 text-center shadow-lg flex flex-col items-center justify-between min-h-[170px]"
+                className="p-5 rounded-3xl border-4 border-amber-400 bg-gradient-to-br from-amber-200 via-yellow-200 to-orange-200 text-amber-100 text-center shadow-lg flex flex-col items-center justify-between min-h-[170px]"
               >
                 <div className="text-5xl my-2">{cb.sticker}</div>
                 <div>
                   <h4 className="font-black text-sm leading-tight">{cb.name}</h4>
-                  <p className="text-[10px] font-bold text-amber-800 mt-1">Shaxsiy Stiker ✨</p>
+                  <p className="text-[10px] font-bold text-amber-300 mt-1">Shaxsiy Stiker ✨</p>
                 </div>
               </motion.div>
             ))}
@@ -176,30 +183,30 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
 
       {/* TAB 2: CUSTOM STICKER DESIGNER */}
       {activeTab === 'designer' && (
-        <div className="bg-white border-4 border-amber-300 rounded-3xl p-6 md:p-8 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="glass-card rounded-3xl p-6 md:p-8 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="space-y-4">
-            <h3 className="text-2xl font-black text-slate-900 flex items-center gap-2">
+            <h3 className="text-2xl font-black text-slate-100 flex items-center gap-2">
               <Sparkles className="w-6 h-6 text-amber-500" /> Shaxsiy Nishon Dizayneri
             </h3>
-            <p className="text-xs font-bold text-slate-600">
+            <p className="text-xs font-bold text-slate-400">
               O'zingiz xohlagan stikerlar, shakllar va ranglar bilan shaxsiy nishoningizni yarating!
             </p>
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-black uppercase text-slate-700 mb-1">
+                <label className="block text-xs font-black uppercase text-slate-300 mb-1">
                   Nishon Nomlanishi:
                 </label>
                 <input
                   type="text"
                   value={badgeName}
                   onChange={(e) => setBadgeName(e.target.value)}
-                  className="w-full bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 font-bold text-slate-900 text-sm focus:outline-none min-h-[48px]"
+                  className="w-full bg-amber-500/10 border-2 border-amber-300 rounded-2xl p-3 font-bold text-slate-100 text-sm focus:outline-none min-h-[48px]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-black uppercase text-slate-700 mb-1">
+                <label className="block text-xs font-black uppercase text-slate-300 mb-1">
                   Stiker Belgisini Tanlang:
                 </label>
                 <div className="flex gap-2 overflow-x-auto pb-2">
@@ -208,7 +215,7 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
                       key={s}
                       onClick={() => setBadgeSticker(s)}
                       className={`text-3xl p-3 rounded-2xl border-2 transition-transform cursor-pointer ${
-                        badgeSticker === s ? 'bg-amber-300 border-amber-500 scale-110 shadow-sm' : 'bg-slate-100 border-slate-200'
+                        badgeSticker === s ? 'bg-amber-500/25 border-amber-500 scale-110 shadow-sm' : 'bg-slate-500/15 border-slate-200'
                       }`}
                     >
                       {s}
@@ -218,7 +225,7 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-black uppercase text-slate-700 mb-1">
+                <label className="block text-xs font-black uppercase text-slate-300 mb-1">
                   Fon Rangi va Rang Gammasi:
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -245,7 +252,7 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={handleSaveCustomBadge}
-                className="w-full bg-amber-400 hover:bg-amber-500 text-amber-950 font-black py-4 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 text-base cursor-pointer min-h-[52px]"
+                className="w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-black py-4 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 text-base cursor-pointer min-h-[52px]"
               >
                 Nishonni Saqlash va +5 Yulduz Olish ⭐
               </motion.button>
@@ -253,12 +260,12 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
           </div>
 
           {/* Badge Preview Canvas */}
-          <div className="flex flex-col items-center justify-center bg-amber-50 border-3 border-amber-200 rounded-3xl p-8 space-y-4 text-center">
-            <span className="text-xs font-black uppercase text-amber-900 bg-amber-200 px-3 py-1 rounded-full">
+          <div className="flex flex-col items-center justify-center bg-amber-500/10 border-3 border-amber-200 rounded-3xl p-8 space-y-4 text-center">
+            <span className="text-xs font-black uppercase text-amber-200 bg-amber-500/20 px-3 py-1 rounded-full">
               Jonli Nishon Ko'rinishi
             </span>
 
-            <div className={`w-40 h-40 rounded-full bg-gradient-to-br ${badgeBg} border-8 border-white shadow-2xl flex flex-col items-center justify-center p-4 text-amber-950`}>
+            <div className={`w-40 h-40 rounded-full bg-gradient-to-br ${badgeBg} border-8 border-white shadow-2xl flex flex-col items-center justify-center p-4 text-amber-100`}>
               <span className="text-6xl my-1 animate-bounce">{badgeSticker}</span>
               <p className="font-black text-xs text-center leading-tight">{badgeName}</p>
             </div>
@@ -268,12 +275,12 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
 
       {/* TAB 3: SPARKY WARDROBE CLOSET */}
       {activeTab === 'wardrobe' && (
-        <div className="bg-white border-4 border-amber-300 rounded-3xl p-6 md:p-8 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div className="glass-card rounded-3xl p-6 md:p-8 shadow-xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div className="space-y-4">
-            <h3 className="text-2xl font-black text-slate-900 flex items-center gap-2">
+            <h3 className="text-2xl font-black text-slate-100 flex items-center gap-2">
               <Shirt className="w-6 h-6 text-amber-500" /> Sparky Kiyim Xonasi
             </h3>
-            <p className="text-xs font-bold text-slate-600">
+            <p className="text-xs font-bold text-slate-400">
               Sparky do'stimizga qiziqarli bosh kiyimlar kiydiring! Sparky butun platforma bo'ylab ushbu kiyimda yuradi!
             </p>
 
@@ -287,20 +294,20 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
                   }}
                   className={`p-4 rounded-2xl border-3 font-black text-sm flex items-center justify-between transition-all cursor-pointer min-h-[60px] ${
                     sparkyHat === hat.id
-                      ? 'bg-amber-300 border-amber-500 text-amber-950 shadow-md'
-                      : 'bg-amber-50/50 hover:bg-amber-100 border-amber-200 text-amber-950'
+                      ? 'bg-amber-500/25 border-amber-500 text-amber-100 shadow-md'
+                      : 'bg-amber-50/50 hover:bg-amber-500/15 border-amber-200 text-amber-100'
                   }`}
                 >
                   <span className="flex items-center gap-2 text-base">
                     {hat.icon} {hat.label}
                   </span>
-                  {sparkyHat === hat.id && <Check className="w-5 h-5 text-amber-900" />}
+                  {sparkyHat === hat.id && <Check className="w-5 h-5 text-amber-200" />}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="flex flex-col items-center justify-center bg-gradient-to-b from-teal-50 to-emerald-100 border-3 border-teal-200 rounded-3xl p-8 space-y-4">
+          <div className="flex flex-col items-center justify-center glass-card border-3 border-teal-200 rounded-3xl p-8 space-y-4">
             <SparkyAvatar
               emotion="cheer"
               hat={sparkyHat}
@@ -320,15 +327,15 @@ export const BadgeVaultPage: React.FC<BadgeVaultPageProps> = ({
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.8, opacity: 0 }}
-              className="relative w-full max-w-sm bg-white border-4 border-amber-400 rounded-3xl p-6 shadow-2xl text-center space-y-4"
+              className="relative w-full max-w-sm glass-card rounded-3xl p-6 shadow-2xl text-center space-y-4"
             >
               <div className="text-7xl my-2">{selectedBadge.icon}</div>
-              <h3 className="text-2xl font-black text-slate-900">{selectedBadge.title}</h3>
-              <p className="text-xs font-bold text-slate-600 leading-relaxed">{selectedBadge.description}</p>
+              <h3 className="text-2xl font-black text-slate-100">{selectedBadge.title}</h3>
+              <p className="text-xs font-bold text-slate-400 leading-relaxed">{selectedBadge.description}</p>
 
               <button
                 onClick={() => setSelectedBadge(null)}
-                className="w-full bg-amber-400 hover:bg-amber-500 text-amber-950 font-black py-3 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all cursor-pointer min-h-[48px]"
+                className="w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-black py-3 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all cursor-pointer min-h-[48px]"
               >
                 Ajoyib!
               </button>

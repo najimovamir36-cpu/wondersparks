@@ -6,6 +6,7 @@ export type NavigationPage =
   | 'explorer'
   | 'sound-studio'
   | 'games'
+  | 'klub'
   | 'badge-vault';
 
 export type SparkyEmotion = 'happy' | 'excited' | 'thinking' | 'starry' | 'giggle' | 'cheer';

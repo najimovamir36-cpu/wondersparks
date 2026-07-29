@@ -263,19 +263,19 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
       {/* HEADER BAR & TOPIC SELECTION */}
       <div className="glass-card rounded-3xl p-6 md:p-8 shadow-xl border-2 border-amber-200 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-left">
-          <span className="inline-flex items-center gap-1.5 bg-amber-100 text-amber-900 border border-amber-300 rounded-full px-3.5 py-1 text-xs font-black uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 bg-amber-500/15 text-amber-200 border border-amber-300 rounded-full px-3.5 py-1 text-xs font-black uppercase tracking-wider">
             <Zap className="w-4 h-4 text-amber-600 fill-amber-400" /> Premium Gamified Quiz Experience
           </span>
-          <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-black text-slate-100 tracking-tight">
             Sehrli Bilim va Qahramonlik Testi
           </h2>
-          <p className="text-sm md:text-base font-bold text-slate-600 max-w-xl">
+          <p className="text-sm md:text-base font-bold text-slate-400 max-w-xl">
             Har bir mavzuda 10 ta qiziqarli o'yin-savol! Videolavhani tomosha qiling, to'g'ri javob bering va +10 XP yuting!
           </p>
         </div>
 
         {/* TOPIC SELECTOR TABS */}
-        <div className="flex flex-wrap gap-2 bg-slate-100/90 p-2 rounded-2xl border border-slate-200 shadow-inner">
+        <div className="flex flex-wrap gap-2 bg-black/25 p-2 rounded-2xl border border-slate-200 shadow-inner">
           {LEARNING_TOPICS.map((topic) => {
             const isCurrent = topic.id === selectedTopicId && quizState !== 'topic_select';
             const highScore = highScores[topic.id];
@@ -290,7 +290,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
                 className={`px-3.5 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all cursor-pointer flex items-center gap-2 min-h-[48px] ${
                   isCurrent
                     ? `${topic.color} text-white shadow-lg scale-105 ring-4 ring-amber-300`
-                    : 'bg-white hover:bg-amber-50 text-slate-800 border border-slate-200'
+                    : 'bg-white/5 hover:bg-lime-400/10 text-slate-200 border border-slate-200'
                 }`}
               >
                 <VectorIcon name={topic.id} className="w-5 h-5" />
@@ -312,7 +312,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
       {quizState === 'topic_select' && (
         <div className="space-y-6">
           <div className="text-center space-y-2">
-            <h3 className="text-2xl md:text-3xl font-black text-slate-900">
+            <h3 className="text-2xl md:text-3xl font-black text-slate-100">
               Test Oynash Uchun Mavzuni Tanlang
             </h3>
             <p className="text-xs md:text-sm font-bold text-slate-500">
@@ -351,11 +351,11 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
                     </div>
 
                     {highScore !== undefined ? (
-                      <span className="bg-amber-400 text-amber-950 font-black text-xs px-3 py-1 rounded-full shadow-md">
+                      <span className="bg-amber-400 text-amber-100 font-black text-xs px-3 py-1 rounded-full shadow-md">
                         {highScore}% Natija
                       </span>
                     ) : (
-                      <span className="bg-white text-slate-900 font-black text-xs px-3 py-1 rounded-full group-hover:bg-amber-300 transition-colors">
+                      <span className="bg-black/30 text-slate-100 font-black text-xs px-3 py-1 rounded-full group-hover:bg-amber-500/25 transition-colors">
                         Boshlash →
                       </span>
                     )}
@@ -376,11 +376,11 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
             
             {/* Question Counter & Progress Bar */}
             <div className="flex items-center gap-3 min-w-[200px]">
-              <span className="text-xs md:text-sm font-black text-amber-950 bg-amber-100 border border-amber-300 px-3.5 py-1.5 rounded-full whitespace-nowrap">
+              <span className="text-xs md:text-sm font-black text-amber-100 bg-amber-500/15 border border-amber-300 px-3.5 py-1.5 rounded-full whitespace-nowrap">
                 Savol {currentQuestionIndex + 1} / {activeQuestions.length}
               </span>
 
-              <div className="flex-1 bg-slate-200 h-3 rounded-full overflow-hidden border border-slate-300">
+              <div className="flex-1 bg-slate-500/20 h-3 rounded-full overflow-hidden border border-slate-300">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${((currentQuestionIndex + 1) / activeQuestions.length) * 100}%` }}
@@ -391,7 +391,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
 
             {/* Score, Stars & Combo */}
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5 bg-emerald-100 border border-emerald-300 px-3.5 py-1 rounded-full text-xs font-black text-emerald-900">
+              <div className="flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-300 px-3.5 py-1 rounded-full text-xs font-black text-emerald-200">
                 <Sparkles className="w-4 h-4 text-emerald-600" /> +{xpEarned} XP
               </div>
 
@@ -410,7 +410,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
                   soundFx.pop(settings.soundEnabled);
                   setQuizState('topic_select');
                 }}
-                className="text-xs font-black text-slate-500 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1"
+                className="text-xs font-black text-slate-500 hover:text-slate-200 bg-slate-500/15 hover:bg-slate-500/20 px-3 py-1.5 rounded-xl cursor-pointer flex items-center gap-1"
               >
                 Chiqish <X className="w-3.5 h-3.5" />
               </button>
@@ -427,13 +427,13 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
             >
               {/* Top Video Tag & Timer */}
               <div className="flex items-center justify-between border-b border-indigo-100 pb-4">
-                <span className="inline-flex items-center gap-2 bg-indigo-100 text-indigo-900 border border-indigo-300 px-3.5 py-1 rounded-full text-xs font-black">
+                <span className="inline-flex items-center gap-2 bg-indigo-500/15 text-indigo-200 border border-indigo-300 px-3.5 py-1 rounded-full text-xs font-black">
                   <Tv className="w-4 h-4 text-indigo-600" /> {currentQuestion.animationTitle}
                 </span>
 
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-bold text-slate-500">Tayyorlanish:</span>
-                  <span className="w-9 h-9 rounded-full bg-amber-400 text-amber-950 font-black flex items-center justify-center text-sm shadow-md animate-pulse">
+                  <span className="w-9 h-9 rounded-full bg-amber-400 text-amber-100 font-black flex items-center justify-center text-sm shadow-md animate-pulse">
                     {videoTimer}s
                   </span>
                 </div>
@@ -483,7 +483,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
                     size="sm"
                     soundEnabled={settings.soundEnabled}
                   />
-                  <p className="text-xs md:text-sm font-black text-slate-700 text-left">
+                  <p className="text-xs md:text-sm font-black text-slate-300 text-left">
                     🤖 Bilimjon: "Tayyormisiz? Hozir o'rgangan xavfsizlik qoidangiz bo'yicha savol keladi!"
                   </p>
                 </div>
@@ -492,7 +492,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={proceedToQuestion}
-                  className="bg-emerald-400 hover:bg-emerald-500 text-emerald-950 font-black py-3.5 px-6 rounded-2xl shadow-[0_4px_0_#047857] active:translate-y-1 active:shadow-none transition-all flex items-center gap-2 text-sm cursor-pointer whitespace-nowrap min-h-[48px]"
+                  className="bg-emerald-400 hover:bg-emerald-500 text-slate-900 font-black py-3.5 px-6 rounded-2xl shadow-[0_4px_0_#047857] active:translate-y-1 active:shadow-none transition-all flex items-center gap-2 text-sm cursor-pointer whitespace-nowrap min-h-[48px]"
                 >
                   Savolga O'tish <ArrowRight className="w-5 h-5" />
                 </motion.button>
@@ -509,7 +509,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
             >
               
               {/* BILIMJON QUESTION HEADER */}
-              <div className="flex flex-col sm:flex-row items-center gap-6 bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-3 border-amber-300 p-6 rounded-3xl shadow-md">
+              <div className="flex flex-col sm:flex-row items-center gap-6 glass-card border-3 border-amber-300 p-6 rounded-3xl shadow-md">
                 <SparkyAvatar
                   emotion={quizState === 'explanation' ? (isAnswerCorrect ? 'cheer' : 'thinking') : 'happy'}
                   size="md"
@@ -518,13 +518,13 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
 
                 <div className="space-y-2 text-center sm:text-left flex-1">
                   <div className="flex items-center justify-center sm:justify-start gap-2">
-                    <span className="text-xs font-black uppercase text-amber-900 bg-amber-200/80 px-3 py-1 rounded-full border border-amber-300">
+                    <span className="text-xs font-black uppercase text-amber-200 bg-black/25 px-3 py-1 rounded-full border border-amber-300">
                       🤖 Bilimjon So'ramoqda
                     </span>
                     {settings.voiceEnabled && (
                       <button
                         onClick={() => speakText(currentQuestion.questionText)}
-                        className="p-1.5 bg-amber-200 hover:bg-amber-300 text-amber-950 rounded-full cursor-pointer"
+                        className="p-1.5 bg-amber-500/20 hover:bg-amber-500/25 text-amber-100 rounded-full cursor-pointer"
                         title="Ovozli o'qish"
                       >
                         <Volume2 className="w-4 h-4" />
@@ -532,7 +532,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
                     )}
                   </div>
 
-                  <h3 className="text-2xl md:text-3xl font-black text-slate-900 leading-tight">
+                  <h3 className="text-2xl md:text-3xl font-black text-slate-100 leading-tight">
                     {currentQuestion.questionText}
                   </h3>
                 </div>
@@ -545,19 +545,19 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
                   const showResultState = quizState === 'explanation';
                   const isCorrectOption = option.isCorrect;
 
-                  let optionStyle = 'bg-white hover:bg-amber-50 border-slate-200 text-slate-900 hover:border-amber-400';
+                  let optionStyle = 'bg-white/5 hover:bg-lime-400/10 border-slate-200 text-slate-100 hover:border-amber-400';
 
                   if (isSelected && !showResultState) {
-                    optionStyle = 'bg-amber-400 border-amber-500 text-amber-950 shadow-lg scale-[1.02] ring-4 ring-amber-300';
+                    optionStyle = 'bg-amber-400 border-amber-500 text-amber-100 shadow-lg scale-[1.02] ring-4 ring-amber-300';
                   }
 
                   if (showResultState) {
                     if (isCorrectOption) {
-                      optionStyle = 'bg-emerald-100 border-emerald-400 text-emerald-950 font-black shadow-md ring-4 ring-emerald-300';
+                      optionStyle = 'bg-emerald-500/15 border-emerald-400 text-emerald-100 font-black shadow-md ring-4 ring-emerald-300';
                     } else if (isSelected && !isCorrectOption) {
-                      optionStyle = 'bg-amber-100 border-amber-300 text-amber-950 opacity-90';
+                      optionStyle = 'bg-amber-500/15 border-amber-300 text-amber-100 opacity-90';
                     } else {
-                      optionStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-60';
+                      optionStyle = 'bg-slate-500/10 border-slate-200 text-slate-400 opacity-60';
                     }
                   }
 
@@ -592,8 +592,8 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
                   onClick={handleSubmitAnswer}
                   className={`w-full py-4 px-6 rounded-2xl font-black text-lg shadow-xl transition-all cursor-pointer min-h-[56px] ${
                     selectedOptionId
-                      ? 'bg-amber-400 hover:bg-amber-500 text-amber-950 shadow-[0_4px_0_#b45309]'
-                      : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                      ? 'bg-amber-400 hover:bg-amber-500 text-slate-900 shadow-[0_4px_0_#b45309]'
+                      : 'bg-slate-500/20 text-slate-400 cursor-not-allowed'
                   }`}
                 >
                   Javobni Tasdiqlash
@@ -610,11 +610,11 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
                   {/* Bilimjon Encouragement Message Banner */}
                   <div className={`p-6 rounded-3xl border-3 flex flex-col md:flex-row items-center justify-between gap-4 ${
                     isAnswerCorrect
-                      ? 'bg-emerald-100 border-emerald-400 text-emerald-950'
-                      : 'bg-amber-100 border-amber-300 text-amber-950'
+                      ? 'bg-emerald-500/15 border-emerald-400 text-emerald-100'
+                      : 'bg-amber-500/15 border-amber-300 text-amber-100'
                   }`}>
                     <div className="flex items-center gap-3">
-                      <div className="p-3 bg-white rounded-2xl shadow-sm">
+                      <div className="p-3 bg-black/30 rounded-2xl shadow-sm">
                         <Award className="w-7 h-7 text-amber-600" />
                       </div>
                       <div>
@@ -633,16 +633,16 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
                   </div>
 
                   {/* EXPLANATION CARD WITH ILLUSTRATION */}
-                  <div className="bg-gradient-to-br from-sky-50 via-blue-50 to-indigo-50 border-3 border-sky-300 rounded-3xl p-6 md:p-8 shadow-md flex flex-col md:flex-row items-center gap-6">
-                    <div className="w-20 h-20 md:w-24 md:h-24 rounded-3xl bg-white border-3 border-sky-200 flex items-center justify-center shadow-inner floating shrink-0 p-3">
+                  <div className="glass-card border-3 border-sky-300 rounded-3xl p-6 md:p-8 shadow-md flex flex-col md:flex-row items-center gap-6">
+                    <div className="w-20 h-20 md:w-24 md:h-24 rounded-3xl glass-card flex items-center justify-center shadow-inner floating shrink-0 p-3">
                       <VectorIcon name={currentQuestion.explanationIllustration || currentQuestion.topicId} className="w-12 h-12 text-sky-600" />
                     </div>
 
                     <div className="space-y-2 text-center md:text-left">
-                      <span className="text-xs font-black uppercase text-sky-900 bg-sky-200/80 px-3 py-1 rounded-full border border-sky-300">
+                      <span className="text-xs font-black uppercase text-sky-200 bg-black/25 px-3 py-1 rounded-full border border-sky-300">
                         Nima Uchun? (Tushuntirish)
                       </span>
-                      <p className="text-base md:text-lg font-bold text-sky-950 leading-relaxed">
+                      <p className="text-base md:text-lg font-bold text-sky-100 leading-relaxed">
                         {currentQuestion.explanation}
                       </p>
                     </div>
@@ -651,7 +651,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
                   {/* NEXT QUESTION BUTTON */}
                   <button
                     onClick={handleNextQuestion}
-                    className="w-full bg-amber-400 hover:bg-amber-500 text-amber-950 font-black py-4 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 text-lg cursor-pointer min-h-[56px]"
+                    className="w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-black py-4 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 text-lg cursor-pointer min-h-[56px]"
                   >
                     {currentQuestionIndex < activeQuestions.length - 1 ? (
                       <>Navbatdagi Savolga O'tish 🚀 <ArrowRight className="w-6 h-6" /></>
@@ -687,11 +687,11 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
           </div>
 
           <div className="space-y-2">
-            <span className="bg-amber-100 border-2 border-amber-400 text-amber-950 font-black text-xs uppercase px-4 py-1.5 rounded-full">
+            <span className="bg-amber-500/15 border-2 border-amber-400 text-amber-100 font-black text-xs uppercase px-4 py-1.5 rounded-full">
               {activeTopic.title} Testi Yakunlandi
             </span>
 
-            <h3 className="text-4xl md:text-5xl font-black text-slate-900">
+            <h3 className="text-4xl md:text-5xl font-black text-slate-100">
               {Math.round((scoreCount / activeQuestions.length) * 100) === 100 ? (
                 "Siz haqiqiy Xavfsizlik Qahramonisiz! 🏆"
               ) : Math.round((scoreCount / activeQuestions.length) * 100) >= 80 ? (
@@ -703,37 +703,37 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
               )}
             </h3>
 
-            <p className="text-base font-bold text-slate-600 max-w-md mx-auto">
+            <p className="text-base font-bold text-slate-400 max-w-md mx-auto">
               Siz ajoyib g'ayrat ko'rsatdingiz! Barcha bilimlaringiz hayotda sizni asraydi.
             </p>
           </div>
 
           {/* STATS GRID */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 text-center">
-              <span className="text-xs font-black text-amber-800 uppercase">Natija</span>
-              <p className="text-2xl font-black text-amber-950">
+            <div className="bg-amber-500/10 border-2 border-amber-300 rounded-2xl p-4 text-center">
+              <span className="text-xs font-black text-amber-300 uppercase">Natija</span>
+              <p className="text-2xl font-black text-amber-100">
                 {Math.round((scoreCount / activeQuestions.length) * 100)}%
               </p>
             </div>
 
-            <div className="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 text-center">
-              <span className="text-xs font-black text-emerald-800 uppercase">To'g'ri</span>
-              <p className="text-2xl font-black text-emerald-950">
+            <div className="bg-emerald-500/10 border-2 border-emerald-300 rounded-2xl p-4 text-center">
+              <span className="text-xs font-black text-emerald-300 uppercase">To'g'ri</span>
+              <p className="text-2xl font-black text-emerald-100">
                 {scoreCount} / {activeQuestions.length}
               </p>
             </div>
 
-            <div className="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 text-center">
-              <span className="text-xs font-black text-sky-800 uppercase">XP Ishlandi</span>
-              <p className="text-2xl font-black text-sky-950">
+            <div className="bg-sky-500/10 border-2 border-sky-300 rounded-2xl p-4 text-center">
+              <span className="text-xs font-black text-sky-300 uppercase">XP Ishlandi</span>
+              <p className="text-2xl font-black text-sky-100">
                 +{xpEarned} XP
               </p>
             </div>
 
-            <div className="bg-purple-50 border-2 border-purple-300 rounded-2xl p-4 text-center">
-              <span className="text-xs font-black text-purple-800 uppercase">Max Combo</span>
-              <p className="text-2xl font-black text-purple-950">
+            <div className="bg-purple-500/10 border-2 border-purple-300 rounded-2xl p-4 text-center">
+              <span className="text-xs font-black text-purple-300 uppercase">Max Combo</span>
+              <p className="text-2xl font-black text-purple-100">
                 {maxCombo}x 🔥
               </p>
             </div>
@@ -743,7 +743,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
           <div className="space-y-3 pt-2">
             <button
               onClick={() => startQuiz(selectedTopicId)}
-              className="w-full bg-amber-400 hover:bg-amber-500 text-amber-950 font-black py-4 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 text-base cursor-pointer min-h-[52px]"
+              className="w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-black py-4 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 text-base cursor-pointer min-h-[52px]"
             >
               <RotateCcw className="w-5 h-5" /> Testni Qayta O'ynash (Aralashtirilgan) 🔄
             </button>
@@ -751,7 +751,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 onClick={() => setQuizState('topic_select')}
-                className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-900 font-black py-3.5 px-6 rounded-2xl border-2 border-slate-300 transition-all cursor-pointer min-h-[48px]"
+                className="flex-1 bg-slate-500/15 hover:bg-slate-500/20 text-slate-100 font-black py-3.5 px-6 rounded-2xl border-2 border-slate-300 transition-all cursor-pointer min-h-[48px]"
               >
                 Boshqa Mavzu Tanlash 🗺️
               </button>
@@ -759,7 +759,7 @@ export const QuizSystem: React.FC<QuizSystemProps> = ({
               {onNavigateToBadges && (
                 <button
                   onClick={onNavigateToBadges}
-                  className="flex-1 bg-emerald-400 hover:bg-emerald-500 text-emerald-950 font-black py-3.5 px-6 rounded-2xl shadow-[0_4px_0_#047857] active:translate-y-1 active:shadow-none transition-all cursor-pointer min-h-[48px]"
+                  className="flex-1 bg-emerald-400 hover:bg-emerald-500 text-slate-900 font-black py-3.5 px-6 rounded-2xl shadow-[0_4px_0_#047857] active:translate-y-1 active:shadow-none transition-all cursor-pointer min-h-[48px]"
                 >
                   Nishonlarni Ko'rish 🏆
                 </button>

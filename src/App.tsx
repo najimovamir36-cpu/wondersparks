@@ -12,16 +12,21 @@ import { StoryKingdomPage } from './components/StoryKingdomPage';
 import { ExplorerPage } from './components/ExplorerPage';
 import { SoundStudioPage } from './components/SoundStudioPage';
 import { GamesPage } from './components/GamesPage';
+import { KlubPage } from './components/KlubPage';
 import { BadgeVaultPage } from './components/BadgeVaultPage';
 import { SettingsModal } from './components/SettingsModal';
 import { usePersistentState } from './lib/usePersistentState';
+import { touchStreak, getStreak, addMinute } from './lib/gamification';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<NavigationPage>('home');
   const [stars, setStars] = usePersistentState<number>('wondersparks_stars', 12);
+  const [gems, setGems] = usePersistentState<number>('wondersparks_gems', 20);
   const [sparkyHat, setSparkyHat] = usePersistentState<SparkyHat>('wondersparks_hat', 'none');
+  const [unlockedHats, setUnlockedHats] = usePersistentState<SparkyHat[]>('wondersparks_unlocked_hats', ['none']);
   const [badges, setBadges] = usePersistentState<Badge[]>('wondersparks_badges', INITIAL_BADGES);
   const [customBadges, setCustomBadges] = usePersistentState<CustomBadge[]>('wondersparks_custom_badges', []);
+  const [streak, setStreak] = useState(() => getStreak().count);
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
 
   const [settings, setSettings] = usePersistentState<UserSettings>('wondersparks_settings', {
@@ -34,7 +39,26 @@ export default function App() {
 
   const handleAddStars = (amount: number) => {
     setStars(prev => prev + amount);
+    // Har faoliyat: gems beriladi va kunlik seriya (streak) yangilanadi
+    if (amount > 0) {
+      setGems(prev => prev + Math.max(1, Math.round(amount / 2)));
+      const st = touchStreak();
+      setStreak(st.count);
+    }
   };
+
+  const handleBuyHat = (hat: SparkyHat, cost: number): boolean => {
+    if (unlockedHats.includes(hat) || gems < cost) return false;
+    setGems(prev => prev - cost);
+    setUnlockedHats(prev => [...prev, hat]);
+    return true;
+  };
+
+  // Har daqiqada "sarflangan vaqt" hisoblagichini oshiramiz
+  useEffect(() => {
+    const iv = setInterval(() => addMinute(), 60000);
+    return () => clearInterval(iv);
+  }, []);
 
   const handleUpdateSettings = (newSettings: Partial<UserSettings>) => {
     setSettings(prev => ({ ...prev, ...newSettings }));
@@ -87,13 +111,15 @@ export default function App() {
   const curiosityLevel = Math.floor(stars / 10) + 1;
 
   return (
-    <div className={`min-h-screen bg-gradient-to-b from-sky-100 via-sky-50 to-white text-slate-900 selection:bg-sky-200 font-sans ${
+    <div className={`ws-app-bg min-h-screen text-slate-100 selection:bg-lime-400/30 font-sans ${
       settings.highContrast ? 'contrast-125' : ''
     } ${settings.dyslexicFont ? 'tracking-wider leading-relaxed font-mono' : ''}`}>
 
       {/* Top Bar Header */}
       <Header
         stars={stars}
+        gems={gems}
+        streak={streak}
         curiosityLevel={curiosityLevel}
         settings={settings}
         onUpdateSettings={handleUpdateSettings}
@@ -159,6 +185,22 @@ export default function App() {
 
             {currentPage === 'games' && (
               <GamesPage
+                onAddStars={handleAddStars}
+                settings={settings}
+              />
+            )}
+
+            {currentPage === 'klub' && (
+              <KlubPage
+                stars={stars}
+                gems={gems}
+                streak={streak}
+                sparkyHat={sparkyHat}
+                unlockedHats={unlockedHats}
+                badges={badges}
+                onBuyHat={handleBuyHat}
+                onSelectHat={setSparkyHat}
+                onEarnGems={(n) => setGems(prev => prev + n)}
                 onAddStars={handleAddStars}
                 settings={settings}
               />

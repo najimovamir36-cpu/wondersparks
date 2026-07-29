@@ -29,10 +29,10 @@ interface TrashItem {
 }
 
 const BINS: Bin[] = [
-  { id: 'plastik', label: 'Plastik', emoji: '🟡', color: 'bg-yellow-100 border-yellow-400', ring: 'ring-yellow-400' },
-  { id: 'qogoz', label: "Qog'oz", emoji: '🔵', color: 'bg-blue-100 border-blue-400', ring: 'ring-blue-400' },
-  { id: 'shisha', label: 'Shisha', emoji: '🟢', color: 'bg-emerald-100 border-emerald-400', ring: 'ring-emerald-400' },
-  { id: 'organik', label: 'Organik', emoji: '🟤', color: 'bg-amber-100 border-amber-500', ring: 'ring-amber-500' },
+  { id: 'plastik', label: 'Plastik', emoji: '🟡', color: 'bg-yellow-500/15 border-yellow-400', ring: 'ring-yellow-400' },
+  { id: 'qogoz', label: "Qog'oz", emoji: '🔵', color: 'bg-blue-500/15 border-blue-400', ring: 'ring-blue-400' },
+  { id: 'shisha', label: 'Shisha', emoji: '🟢', color: 'bg-emerald-500/15 border-emerald-400', ring: 'ring-emerald-400' },
+  { id: 'organik', label: 'Organik', emoji: '🟤', color: 'bg-amber-500/15 border-amber-500', ring: 'ring-amber-500' },
 ];
 
 const ITEM_POOL: Omit<TrashItem, 'id'>[] = [
@@ -125,33 +125,33 @@ export const WasteSortGame: React.FC<WasteGameProps> = ({ onAddStars, settings }
   return (
     <div className="space-y-8 pb-24">
       {/* Banner */}
-      <div className="bg-gradient-to-r from-emerald-300 via-teal-300 to-green-300 border-4 border-emerald-400 rounded-3xl p-6 md:p-8 shadow-xl text-emerald-950 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="glass-card border rounded-3xl p-6 md:p-8 shadow-xl text-slate-100 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-left">
-          <span className="inline-flex items-center gap-1.5 bg-white/80 border border-emerald-400 rounded-full px-3.5 py-1 text-xs font-black uppercase text-emerald-900">
+          <span className="inline-flex items-center gap-1.5 bg-black/30 border border-emerald-400 rounded-full px-3.5 py-1 text-xs font-black uppercase text-emerald-200">
             <Gamepad2 className="w-4 h-4 text-emerald-600" /> Quvnoq O'yinlar
           </span>
           <h2 className="text-3xl md:text-4xl font-black">
             Chiqindilarni Saralash O'yini
           </h2>
-          <p className="text-sm md:text-base font-bold text-emerald-900 max-w-xl">
+          <p className="text-sm md:text-base font-bold text-slate-300 max-w-xl">
             Chiqindini to'g'ri rangli qutiga sudrab tashlang yoki bosib joylang! Har to'g'ri javob uchun +2 yulduz. ♻️
           </p>
         </div>
 
-        <div className="w-20 h-20 rounded-full bg-white border-4 border-emerald-400 flex items-center justify-center shadow-inner">
+        <div className="w-20 h-20 rounded-full glass-card flex items-center justify-center shadow-inner">
           <Recycle className="w-10 h-10 text-emerald-600" />
         </div>
       </div>
 
       {/* Game board */}
-      <div className="bg-white border-4 border-emerald-300 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
+      <div className="glass-card rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
         {/* Score + progress */}
         <div className="flex items-center justify-between gap-4">
-          <span className="inline-flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 text-amber-950 font-black text-sm px-4 py-2 rounded-2xl">
+          <span className="inline-flex items-center gap-1.5 bg-amber-500/15 border-2 border-amber-300 text-amber-100 font-black text-sm px-4 py-2 rounded-2xl">
             <Trophy className="w-5 h-5 text-amber-600" /> Ball: {score} / {total}
           </span>
           <div className="flex-1 max-w-xs">
-            <div className="w-full bg-emerald-100 h-3 rounded-full overflow-hidden border border-emerald-200">
+            <div className="w-full bg-emerald-500/15 h-3 rounded-full overflow-hidden border border-emerald-200">
               <motion.div
                 className="h-full bg-emerald-400 rounded-full"
                 initial={{ width: 0 }}
@@ -162,7 +162,7 @@ export const WasteSortGame: React.FC<WasteGameProps> = ({ onAddStars, settings }
           </div>
           <button
             onClick={resetGame}
-            className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs px-3.5 py-2 rounded-2xl border border-slate-200 cursor-pointer min-h-[44px]"
+            className="flex items-center gap-1.5 bg-slate-500/15 hover:bg-slate-500/20 text-slate-200 font-black text-xs px-3.5 py-2 rounded-2xl border border-slate-200 cursor-pointer min-h-[44px]"
           >
             <RotateCcw className="w-4 h-4" /> Qayta
           </button>
@@ -192,12 +192,12 @@ export const WasteSortGame: React.FC<WasteGameProps> = ({ onAddStars, settings }
                     exit={{ scale: 0.5, opacity: 0, y: 20 }}
                     className={`select-none cursor-grab active:cursor-grabbing rounded-3xl border-4 px-10 py-6 shadow-xl flex flex-col items-center gap-2 transition-all ${
                       picked
-                        ? 'bg-emerald-50 border-emerald-500 ring-4 ring-emerald-300 scale-105'
-                        : 'bg-slate-50 border-slate-300 hover:border-emerald-400'
+                        ? 'bg-emerald-500/10 border-emerald-500 ring-4 ring-emerald-300 scale-105'
+                        : 'bg-slate-500/10 border-slate-300 hover:border-emerald-400'
                     }`}
                   >
                     <span className="text-7xl md:text-8xl drop-shadow">{current.emoji}</span>
-                    <span className="text-sm font-black text-slate-700">{current.name}</span>
+                    <span className="text-sm font-black text-slate-300">{current.name}</span>
                   </motion.button>
                 )}
               </AnimatePresence>
@@ -229,7 +229,7 @@ export const WasteSortGame: React.FC<WasteGameProps> = ({ onAddStars, settings }
                     } ${isWrong ? 'ring-4 ring-red-400' : ''}`}
                   >
                     <span className="text-5xl drop-shadow-sm">{bin.emoji}</span>
-                    <span className="text-base font-black text-slate-800">{bin.label}</span>
+                    <span className="text-base font-black text-slate-200">{bin.label}</span>
                     {isRight && <CheckCircle2 className="w-6 h-6 text-emerald-600" />}
                     {isWrong && <XCircle className="w-6 h-6 text-red-500" />}
                   </motion.button>
@@ -245,20 +245,20 @@ export const WasteSortGame: React.FC<WasteGameProps> = ({ onAddStars, settings }
             className="text-center py-8 space-y-4"
           >
             <Trophy className="w-20 h-20 text-amber-500 mx-auto animate-bounce" />
-            <h3 className="text-3xl font-black text-slate-900">
+            <h3 className="text-3xl font-black text-slate-100">
               {score === total ? 'Ajoyib! Hammasini to\'g\'ri saraladingiz! 🌟' : 'Barakalla! O\'yin tugadi! 🎉'}
             </h3>
             <p className="text-lg font-black text-emerald-700">
               Natija: {score} / {total} to'g'ri
             </p>
-            <div className="inline-flex items-center gap-2 bg-amber-100 border-2 border-amber-400 px-4 py-2 rounded-full text-base font-black text-amber-950">
+            <div className="inline-flex items-center gap-2 bg-amber-500/15 border-2 border-amber-400 px-4 py-2 rounded-full text-base font-black text-amber-100">
               <Trophy className="w-5 h-5 text-amber-600" />
               +{score * 2 + (score === total ? 6 : 0)} Yulduz qozondingiz!
             </div>
             <div>
               <button
                 onClick={resetGame}
-                className="mt-2 inline-flex items-center gap-2 bg-emerald-400 hover:bg-emerald-500 text-emerald-950 font-black py-3.5 px-8 rounded-2xl shadow-[0_4px_0_#047857] active:translate-y-1 active:shadow-none transition-all cursor-pointer min-h-[52px]"
+                className="mt-2 inline-flex items-center gap-2 bg-emerald-400 hover:bg-emerald-500 text-slate-900 font-black py-3.5 px-8 rounded-2xl shadow-[0_4px_0_#047857] active:translate-y-1 active:shadow-none transition-all cursor-pointer min-h-[52px]"
               >
                 <RotateCcw className="w-5 h-5" /> Yana O'ynash
               </button>

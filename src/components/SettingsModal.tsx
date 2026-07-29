@@ -26,7 +26,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.8, opacity: 0 }}
-          className="relative w-full max-w-lg bg-white border-4 border-amber-400 rounded-3xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
+          className="relative w-full max-w-lg glass-card rounded-3xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto"
         >
           {/* Close Button */}
           <button
@@ -35,29 +35,29 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               onClose();
             }}
             aria-label="Sozlamalarni yopish"
-            className="absolute top-4 right-4 w-12 h-12 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 flex items-center justify-center text-amber-950 font-bold transition-colors cursor-pointer"
+            className="absolute top-4 right-4 w-12 h-12 rounded-2xl bg-amber-500/15 hover:bg-amber-500/20 border-2 border-amber-300 flex items-center justify-center text-amber-100 font-bold transition-colors cursor-pointer"
           >
             <X className="w-6 h-6" />
           </button>
 
           {/* Title */}
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 rounded-2xl bg-teal-100 border-2 border-teal-300 flex items-center justify-center text-teal-800">
+            <div className="w-12 h-12 rounded-2xl bg-teal-500/15 border-2 border-teal-300 flex items-center justify-center text-teal-300">
               <Settings className="w-6 h-6 text-teal-600" />
             </div>
             <div>
-              <h2 className="text-2xl font-black text-slate-900">Platforma Sozlamalari</h2>
+              <h2 className="text-2xl font-black text-slate-100">Platforma Sozlamalari</h2>
               <p className="text-xs font-bold text-slate-500">Bolalarga qulaylik yaratuvchi xususiyatlar</p>
             </div>
           </div>
 
           <div className="space-y-4">
             {/* Sound FX Toggle */}
-            <div className="flex items-center justify-between p-4 bg-amber-50 rounded-2xl border-2 border-amber-200">
+            <div className="flex items-center justify-between p-4 bg-amber-500/10 rounded-2xl border-2 border-amber-200">
               <div className="flex items-center gap-3">
                 <Volume2 className="w-6 h-6 text-amber-600" />
                 <div>
-                  <p className="font-black text-amber-950 text-base">Quvnoq Ovoz Samaralari</p>
+                  <p className="font-black text-amber-100 text-base">Quvnoq Ovoz Samaralari</p>
                   <p className="text-xs font-semibold text-amber-700">Tugmalar, musiqalar va tovushlar</p>
                 </div>
               </div>
@@ -70,11 +70,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
 
             {/* Voice Speech Synthesis Toggle */}
-            <div className="flex items-center justify-between p-4 bg-teal-50 rounded-2xl border-2 border-teal-200">
+            <div className="flex items-center justify-between p-4 bg-teal-500/10 rounded-2xl border-2 border-teal-200">
               <div className="flex items-center gap-3">
                 <Mic className="w-6 h-6 text-teal-600" />
                 <div>
-                  <p className="font-black text-teal-950 text-base">Ovozli O'qib Berish</p>
+                  <p className="font-black text-teal-100 text-base">Ovozli O'qib Berish</p>
                   <p className="text-xs font-semibold text-teal-700">Sparky ertak va javoblarni ovozli o'qiydi!</p>
                 </div>
               </div>
@@ -87,11 +87,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
 
             {/* Calm Mode */}
-            <div className="flex items-center justify-between p-4 bg-emerald-50 rounded-2xl border-2 border-emerald-200">
+            <div className="flex items-center justify-between p-4 bg-emerald-500/10 rounded-2xl border-2 border-emerald-200">
               <div className="flex items-center gap-3">
                 <Heart className="w-6 h-6 text-emerald-600" />
                 <div>
-                  <p className="font-black text-emerald-950 text-base">Sokin va Yumshoq Rejim</p>
+                  <p className="font-black text-emerald-100 text-base">Sokin va Yumshoq Rejim</p>
                   <p className="text-xs font-semibold text-emerald-700">Tez harakatlarni va animatsiyalarni kamaytiradi</p>
                 </div>
               </div>
@@ -104,11 +104,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
 
             {/* High Contrast */}
-            <div className="flex items-center justify-between p-4 bg-indigo-50 rounded-2xl border-2 border-indigo-200">
+            <div className="flex items-center justify-between p-4 bg-indigo-500/10 rounded-2xl border-2 border-indigo-200">
               <div className="flex items-center gap-3">
                 <Eye className="w-6 h-6 text-indigo-600" />
                 <div>
-                  <p className="font-black text-indigo-950 text-base">Yuqori Kontrastli Matn</p>
+                  <p className="font-black text-indigo-100 text-base">Yuqori Kontrastli Matn</p>
                   <p className="text-xs font-semibold text-indigo-700">Matnlarni o'qishni osonlashtiradi</p>
                 </div>
               </div>
@@ -121,11 +121,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
 
             {/* Dyslexic Friendly Font */}
-            <div className="flex items-center justify-between p-4 bg-purple-50 rounded-2xl border-2 border-purple-200">
+            <div className="flex items-center justify-between p-4 bg-purple-500/10 rounded-2xl border-2 border-purple-200">
               <div className="flex items-center gap-3">
                 <Sparkles className="w-6 h-6 text-purple-600" />
                 <div>
-                  <p className="font-black text-purple-950 text-base">O'qishni Yengillashtiruvchi Shrift</p>
+                  <p className="font-black text-purple-100 text-base">O'qishni Yengillashtiruvchi Shrift</p>
                   <p className="text-xs font-semibold text-purple-700">Harflar orasidagi masofani kengaytiradi</p>
                 </div>
               </div>
@@ -144,7 +144,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 soundFx.chime(settings.soundEnabled);
                 onClose();
               }}
-              className="w-full bg-amber-400 hover:bg-amber-500 text-amber-950 font-black py-3.5 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all cursor-pointer min-h-[48px]"
+              className="w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-black py-3.5 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all cursor-pointer min-h-[48px]"
             >
               Saqlash va Yopish 🎉
             </button>

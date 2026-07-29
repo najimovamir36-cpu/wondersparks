@@ -160,7 +160,7 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
             className={`px-5 py-3 rounded-2xl font-black text-sm md:text-base transition-all cursor-pointer flex items-center gap-2 min-h-[48px] ${
               viewMode === 'lessons'
                 ? 'bg-sky-500 text-white shadow-lg scale-105 ring-4 ring-sky-300'
-                : 'bg-white hover:bg-sky-50 text-slate-700 border border-slate-200'
+                : 'bg-white/5 hover:bg-lime-400/10 text-slate-300 border border-slate-200'
             }`}
           >
             <BookOpen className="w-5 h-5" /> Saboqlar Xaritasi
@@ -173,15 +173,15 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
             }}
             className={`px-5 py-3 rounded-2xl font-black text-sm md:text-base transition-all cursor-pointer flex items-center gap-2 min-h-[48px] ${
               viewMode === 'quiz'
-                ? 'bg-amber-400 text-amber-950 shadow-lg scale-105 ring-4 ring-amber-300'
-                : 'bg-white hover:bg-amber-50 text-slate-700 border border-slate-200'
+                ? 'bg-amber-400 text-amber-100 shadow-lg scale-105 ring-4 ring-amber-300'
+                : 'bg-white/5 hover:bg-lime-400/10 text-slate-300 border border-slate-200'
             }`}
           >
             <Gamepad2 className="w-5 h-5 text-amber-600" /> Viktorina & Qahramonlik Testi
           </button>
         </div>
 
-        <div className="text-xs font-bold text-slate-500 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-200">
+        <div className="text-xs font-bold text-slate-500 bg-slate-500/15 px-3.5 py-1.5 rounded-full border border-slate-200">
           {viewMode === 'lessons' ? 'Saboqlarni tartib bilan o\'rganing' : '10 ta o\'yin-savol va +10 XP mukofot!'}
         </div>
       </div>
@@ -199,19 +199,19 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
           {/* Sleek Theme Top Header / Topic Selector Bar */}
           <div className="glass-card rounded-3xl p-6 md:p-8 shadow-xl border-2 border-sky-100 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center md:text-left">
-              <span className="inline-flex items-center gap-1.5 bg-sky-100 text-sky-900 border border-sky-300 rounded-full px-3.5 py-1 text-xs font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 bg-sky-500/15 text-sky-200 border border-sky-300 rounded-full px-3.5 py-1 text-xs font-black uppercase tracking-wider">
                 <BookOpen className="w-4 h-4 text-sky-600" /> Interaktiv O'quv Sarguzashti
               </span>
-              <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+              <h2 className="text-3xl md:text-4xl font-black text-slate-100 tracking-tight">
                 Bolalar Uchun Xavfsizlik Dunyosi
               </h2>
-              <p className="text-sm md:text-base font-bold text-slate-600 max-w-xl">
+              <p className="text-sm md:text-base font-bold text-slate-400 max-w-xl">
                 Sarguzashtli saboqlarni o'rganing, sehrli topshiriqlarni bajaring va har bir qadamda +10 XP yutib oling!
               </p>
             </div>
 
             {/* Topic Selector Tabs */}
-            <div className="flex flex-wrap gap-2 bg-slate-100/80 p-2 rounded-2xl border border-slate-200 shadow-inner">
+            <div className="flex flex-wrap gap-2 bg-black/25 p-2 rounded-2xl border border-slate-200 shadow-inner">
               {LEARNING_TOPICS.map((topic) => {
                 const isActive = topic.id === activeTopicId;
                 return (
@@ -225,7 +225,7 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
                     className={`px-3.5 py-2.5 rounded-xl font-black text-xs md:text-sm transition-all cursor-pointer flex items-center gap-2 min-h-[44px] ${
                       isActive
                         ? `${topic.color} text-white shadow-md scale-105`
-                        : 'bg-white hover:bg-sky-50 text-slate-700 border border-slate-200'
+                        : 'bg-white/5 hover:bg-lime-400/10 text-slate-300 border border-slate-200'
                     }`}
                   >
                     <VectorIcon name={topic.id} className="w-5 h-5" />
@@ -261,7 +261,7 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
                       initial={{ width: 0 }}
                       animate={{ width: `${topicProgressPercentage}%` }}
                       transition={{ duration: 0.8 }}
-                      className="h-full bg-yellow-300 rounded-full shadow-md"
+                      className="h-full bg-yellow-500/25 rounded-full shadow-md"
                     />
                   </div>
                 </div>
@@ -273,9 +273,9 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
                     soundFx.fanfare(settings.soundEnabled);
                     setViewMode('quiz');
                   }}
-                  className="w-full bg-amber-400 hover:bg-amber-300 text-amber-950 font-black py-3 px-5 rounded-2xl shadow-lg border-2 border-yellow-200 flex items-center justify-center gap-2 text-sm cursor-pointer min-h-[48px]"
+                  className="w-full bg-amber-400 hover:bg-amber-500/25 text-amber-100 font-black py-3 px-5 rounded-2xl shadow-lg border-2 border-yellow-200 flex items-center justify-center gap-2 text-sm cursor-pointer min-h-[48px]"
                 >
-                  <Gamepad2 className="w-5 h-5 text-amber-900" />
+                  <Gamepad2 className="w-5 h-5 text-amber-200" />
                   <span>10-Savolli Test / Viktorinani Boshlash (+10 XP)</span>
                 </motion.button>
               </div>
@@ -289,7 +289,7 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
           {/* DUOLINGO / KHAN ACADEMY KIDS LESSON ROADMAP PATH */}
           <div className="glass-card rounded-3xl p-6 md:p-10 border-2 border-sky-100 shadow-xl space-y-6">
             <div className="text-center space-y-1">
-              <h4 className="text-2xl font-black text-slate-900 flex items-center justify-center gap-2">
+              <h4 className="text-2xl font-black text-slate-100 flex items-center justify-center gap-2">
                 <BookOpen className="w-7 h-7 text-sky-600" /> Saboqlar Xaritasi
               </h4>
               <p className="text-xs font-bold text-slate-500">
@@ -313,20 +313,20 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
                     onClick={() => handleStartLesson(idx)}
                     className={`relative rounded-3xl border-4 p-6 shadow-lg flex flex-col justify-between transition-all cursor-pointer min-h-[220px] ${
                       completed
-                        ? 'bg-emerald-50 border-emerald-400 text-emerald-950 shadow-emerald-900/10'
+                        ? 'bg-emerald-500/10 border-emerald-400 text-emerald-100 shadow-emerald-900/10'
                         : unlocked
-                        ? 'bg-white border-sky-300 hover:border-sky-500 text-slate-900 shadow-sky-900/10'
-                        : 'bg-slate-100 border-slate-300 text-slate-400 opacity-70 cursor-not-allowed'
+                        ? 'bg-white/5 border-lime-400/20 hover:border-sky-500 text-slate-100 shadow-sky-900/10'
+                        : 'bg-slate-500/15 border-slate-300 text-slate-400 opacity-70 cursor-not-allowed'
                     }`}
                   >
                     {/* Lesson Top Badge */}
                     <div className="flex items-center justify-between mb-3">
                       <span className={`px-3 py-1 rounded-full text-xs font-black uppercase border ${
                         completed
-                          ? 'bg-emerald-200 border-emerald-400 text-emerald-900'
+                          ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200'
                           : unlocked
-                          ? 'bg-sky-100 border-sky-300 text-sky-900'
-                          : 'bg-slate-200 border-slate-300 text-slate-500'
+                          ? 'bg-sky-500/15 border-sky-300 text-sky-200'
+                          : 'bg-slate-500/20 border-slate-300 text-slate-500'
                       }`}>
                         Saboq #{lesson.number}
                       </span>
@@ -388,13 +388,13 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
                 soundFx.pop(settings.soundEnabled);
                 setSelectedLessonIndex(null);
               }}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-black text-xs md:text-sm cursor-pointer min-h-[44px]"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-500/15 hover:bg-slate-500/20 text-slate-100 font-black text-xs md:text-sm cursor-pointer min-h-[44px]"
             >
               <ChevronLeft className="w-5 h-5" /> Xaritaga Qaytish
             </button>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs md:text-sm font-black text-sky-900 bg-sky-100 border border-sky-300 px-3.5 py-1.5 rounded-full">
+              <span className="text-xs md:text-sm font-black text-sky-200 bg-sky-500/15 border border-sky-300 px-3.5 py-1.5 rounded-full">
                 {activeTopic.title} • Saboq #{currentLesson.number} / {activeTopic.lessons.length}
               </span>
             </div>
@@ -410,10 +410,10 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
                 animate={{ scale: 1, rotate: 0 }}
                 className="my-2 inline-block filter drop-shadow-xl select-none"
               >
-                <VectorIcon name={activeTopic.id} className="w-20 h-20 md:w-28 md:h-28 text-slate-900" />
+                <VectorIcon name={activeTopic.id} className="w-20 h-20 md:w-28 md:h-28 text-slate-100" />
               </motion.div>
 
-              <h3 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+              <h3 className="text-3xl md:text-4xl font-black text-slate-100 tracking-tight">
                 {currentLesson.title}
               </h3>
             </div>
@@ -422,40 +422,40 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
             {!currentLesson.videoUrl && (
             <>
             {/* 2. STORY CARD ("Ali maktabga ketayotgan edi...") */}
-            <div className="bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-3 border-amber-300 rounded-3xl p-6 md:p-8 shadow-md space-y-3">
+            <div className="glass-card border-3 border-amber-300 rounded-3xl p-6 md:p-8 shadow-md space-y-3">
               <div className="flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-amber-700" />
-                <span className="text-xs font-black uppercase text-amber-900 bg-amber-200/80 px-3 py-1 rounded-full border border-amber-300">
+                <span className="text-xs font-black uppercase text-amber-200 bg-black/25 px-3 py-1 rounded-full border border-amber-300">
                   Ertak va Hikoya
                 </span>
               </div>
-              <p className="text-base md:text-xl font-bold text-amber-950 leading-relaxed">
+              <p className="text-base md:text-xl font-bold text-amber-100 leading-relaxed">
                 "{currentLesson.story}"
               </p>
             </div>
 
             {/* 3. KNOWLEDGE CARD */}
-            <div className="bg-gradient-to-r from-sky-50 via-blue-50 to-indigo-50 border-3 border-sky-300 rounded-3xl p-6 md:p-8 shadow-md space-y-3">
+            <div className="glass-card border-3 border-sky-300 rounded-3xl p-6 md:p-8 shadow-md space-y-3">
               <div className="flex items-center gap-2">
                 <Lightbulb className="w-6 h-6 text-sky-600" />
-                <span className="text-xs font-black uppercase text-sky-900 bg-sky-200/80 px-3 py-1 rounded-full border border-sky-300">
+                <span className="text-xs font-black uppercase text-sky-200 bg-black/25 px-3 py-1 rounded-full border border-sky-300">
                   Muhim Bilim
                 </span>
               </div>
-              <p className="text-sm md:text-base font-bold text-sky-950 leading-relaxed">
+              <p className="text-sm md:text-base font-bold text-sky-100 leading-relaxed">
                 {currentLesson.knowledgeCard}
               </p>
             </div>
 
             {/* 4. SAFETY TIP CARD */}
-            <div className="bg-gradient-to-r from-emerald-100 via-teal-100 to-green-100 border-3 border-emerald-400 rounded-3xl p-6 md:p-8 shadow-md space-y-3">
+            <div className="glass-card border-3 border-emerald-400 rounded-3xl p-6 md:p-8 shadow-md space-y-3">
               <div className="flex items-center gap-2">
                 <ShieldAlert className="w-6 h-6 text-emerald-700" />
-                <span className="text-xs font-black uppercase text-emerald-950 bg-emerald-300/80 px-3 py-1 rounded-full border border-emerald-400">
+                <span className="text-xs font-black uppercase text-emerald-100 bg-emerald-300/80 px-3 py-1 rounded-full border border-emerald-400">
                   Oltin Xavfsizlik Qoidasi
                 </span>
               </div>
-              <p className="text-base md:text-lg font-black text-emerald-950 leading-relaxed">
+              <p className="text-base md:text-lg font-black text-emerald-100 leading-relaxed">
                 {currentLesson.safetyTip}
               </p>
             </div>
@@ -464,22 +464,22 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
 
             {/* 5. FUN FACT & DID YOU KNOW */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-gradient-to-br from-purple-50 to-fuchsia-50 border-3 border-purple-300 rounded-3xl p-6 shadow-md space-y-2">
+              <div className="glass-card border-3 border-purple-300 rounded-3xl p-6 shadow-md space-y-2">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-purple-600" />
-                  <span className="text-xs font-black uppercase text-purple-900">Qiziqarli Fakt</span>
+                  <span className="text-xs font-black uppercase text-purple-200">Qiziqarli Fakt</span>
                 </div>
-                <p className="text-xs md:text-sm font-bold text-purple-950 leading-relaxed">
+                <p className="text-xs md:text-sm font-bold text-purple-100 leading-relaxed">
                   {currentLesson.funFact}
                 </p>
               </div>
 
-              <div className="bg-gradient-to-br from-pink-50 to-rose-50 border-3 border-pink-300 rounded-3xl p-6 shadow-md space-y-2">
+              <div className="glass-card border-3 border-pink-300 rounded-3xl p-6 shadow-md space-y-2">
                 <div className="flex items-center gap-2">
                   <HelpCircle className="w-5 h-5 text-pink-600" />
-                  <span className="text-xs font-black uppercase text-pink-900">Bilasizmi?</span>
+                  <span className="text-xs font-black uppercase text-pink-200">Bilasizmi?</span>
                 </div>
-                <p className="text-xs md:text-sm font-bold text-pink-950 leading-relaxed">
+                <p className="text-xs md:text-sm font-bold text-pink-100 leading-relaxed">
                   {currentLesson.didYouKnow}
                 </p>
               </div>
@@ -518,7 +518,7 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={handleCompleteVideo}
-                  className="w-full py-4 px-6 rounded-2xl font-black text-base shadow-xl transition-all cursor-pointer min-h-[52px] bg-emerald-400 hover:bg-emerald-500 text-emerald-950 shadow-[0_4px_0_#047857]"
+                  className="w-full py-4 px-6 rounded-2xl font-black text-base shadow-xl transition-all cursor-pointer min-h-[52px] bg-emerald-400 hover:bg-emerald-500 text-slate-900 shadow-[0_4px_0_#047857]"
                 >
                   Videoni Ko'rdim & +10 XP Olish
                 </motion.button>
@@ -534,7 +534,7 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
                   </p>
                   <button
                     onClick={handleNextLesson}
-                    className="w-full bg-amber-400 hover:bg-amber-500 text-amber-950 font-black py-4 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 text-base cursor-pointer min-h-[52px]"
+                    className="w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-black py-4 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 text-base cursor-pointer min-h-[52px]"
                   >
                     Navbatdagi Saboqqa O'tish <ArrowRight className="w-5 h-5" />
                   </button>
@@ -574,12 +574,12 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
                       onClick={() => handleSelectChoice(choice.id)}
                       className={`w-full text-left p-4 md:p-5 rounded-2xl border-3 font-black text-sm md:text-base transition-all flex items-center justify-between cursor-pointer min-h-[56px] ${
                         isSelected
-                          ? 'bg-amber-400 border-yellow-300 text-amber-950 shadow-lg scale-[1.01]'
+                          ? 'bg-amber-400 border-yellow-300 text-amber-100 shadow-lg scale-[1.01]'
                           : 'bg-indigo-950/80 hover:bg-indigo-900 border-indigo-700 text-white'
                       }`}
                     >
                       <span>{choice.text}</span>
-                      {isSelected && <CheckCircle2 className="w-6 h-6 text-amber-950" />}
+                      {isSelected && <CheckCircle2 className="w-6 h-6 text-amber-100" />}
                     </button>
                   );
                 })}
@@ -594,7 +594,7 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
                   onClick={handleSubmitMission}
                   className={`w-full py-4 px-6 rounded-2xl font-black text-base shadow-xl transition-all cursor-pointer min-h-[52px] ${
                     selectedChoiceId
-                      ? 'bg-emerald-400 hover:bg-emerald-500 text-emerald-950 shadow-[0_4px_0_#047857]'
+                      ? 'bg-emerald-400 hover:bg-emerald-500 text-slate-900 shadow-[0_4px_0_#047857]'
                       : 'bg-slate-700 text-slate-400 cursor-not-allowed'
                   }`}
                 >
@@ -613,7 +613,7 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
 
                   <button
                     onClick={handleNextLesson}
-                    className="w-full bg-amber-400 hover:bg-amber-500 text-amber-950 font-black py-4 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 text-base cursor-pointer min-h-[52px]"
+                    className="w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-black py-4 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 text-base cursor-pointer min-h-[52px]"
                   >
                     Navbatdagi Saboqqa O'tish <ArrowRight className="w-5 h-5" />
                   </button>
@@ -634,23 +634,23 @@ export const LearningModule: React.FC<LearningModuleProps> = ({ onAddStars, sett
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.8, opacity: 0 }}
-              className="relative w-full max-w-md bg-white border-4 border-yellow-400 rounded-3xl p-8 shadow-2xl text-center space-y-5"
+              className="relative w-full max-w-md glass-card rounded-3xl p-8 shadow-2xl text-center space-y-5"
             >
               <Award className="w-20 h-20 text-amber-500 mx-auto animate-bounce" />
-              <h3 className="text-3xl font-black text-slate-900">
+              <h3 className="text-3xl font-black text-slate-100">
                 Ofarin! Juda Zo'r!
               </h3>
-              <div className="inline-flex items-center gap-2 bg-amber-100 border-2 border-amber-400 px-4 py-2 rounded-full text-lg font-black text-amber-950">
+              <div className="inline-flex items-center gap-2 bg-amber-500/15 border-2 border-amber-400 px-4 py-2 rounded-full text-lg font-black text-amber-100">
                 <Zap className="w-5 h-5 text-amber-600 fill-amber-400" /> Siz +10 XP Qozondingiz!
               </div>
 
-              <p className="text-sm font-bold text-slate-600 leading-relaxed">
+              <p className="text-sm font-bold text-slate-400 leading-relaxed">
                 Siz xavfsizlik va tabiatni asrash qoidasini muvaffaqiyatli o'rgandingiz!
               </p>
 
               <button
                 onClick={handleNextLesson}
-                className="w-full bg-amber-400 hover:bg-amber-500 text-amber-950 font-black py-4 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all cursor-pointer text-base min-h-[52px]"
+                className="w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-black py-4 px-6 rounded-2xl shadow-[0_4px_0_#b45309] active:translate-y-1 active:shadow-none transition-all cursor-pointer text-base min-h-[52px]"
               >
                 Davom Etish
               </button>

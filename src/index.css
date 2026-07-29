@@ -3,16 +3,50 @@
 @layer base {
   body {
     font-family: 'Quicksand', 'Arial Rounded MT Bold', sans-serif;
-    background-color: #F0F9FF;
-    color: #1E293B;
+    background-color: #0a0f0a;
+    color: #e6f5e0;
   }
 }
 
+/* Duolingo uslubidagi qorong'i + neon yashil mavzu */
+:root {
+  --ws-bg: #0a0f0a;
+  --ws-green: #7ee61a;
+  --ws-green-soft: #a3f04d;
+}
+
+/* Qorong'i "shisha" karta */
 .glass-card {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 10px 30px -5px rgba(14, 165, 233, 0.12);
+  background: rgba(22, 32, 22, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(126, 230, 26, 0.18);
+  box-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Sahifa foni: tepadan yashil porlash */
+.ws-app-bg {
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(126, 230, 26, 0.22) 0%, rgba(126, 230, 26, 0.06) 30%, transparent 60%),
+    linear-gradient(180deg, #0d140c 0%, #0a0f0a 45%, #070a07 100%);
+  background-attachment: fixed;
+}
+
+/* Neon yashil tugma */
+.ws-neon-btn {
+  background: linear-gradient(180deg, #8ff02a 0%, #6fce12 100%);
+  color: #10250a;
+  box-shadow: 0 6px 0 #4e9a0b, 0 10px 24px -6px rgba(126, 230, 26, 0.5);
+}
+.ws-neon-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #4e9a0b, 0 6px 16px -6px rgba(126, 230, 26, 0.4);
+}
+
+/* Neon matn porlashi */
+.ws-neon-text {
+  color: var(--ws-green);
+  text-shadow: 0 0 18px rgba(126, 230, 26, 0.55);
 }
 
 .floating {

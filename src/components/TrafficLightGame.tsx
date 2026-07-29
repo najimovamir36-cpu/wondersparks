@@ -108,23 +108,23 @@ export const TrafficLightGame: React.FC<TrafficGameProps> = ({ onAddStars, setti
     reaction !== null ? `Zo'r! ${reaction} ms 🎉` : "";
 
   const bigColor =
-    phase === 'go' ? 'bg-emerald-400 border-emerald-600 text-emerald-950' :
+    phase === 'go' ? 'bg-emerald-400 border-emerald-600 text-emerald-100' :
     phase === 'waiting' ? 'bg-red-400 border-red-600 text-white' :
     phase === 'tooSoon' ? 'bg-red-500 border-red-700 text-white' :
-    'bg-amber-300 border-amber-500 text-amber-950';
+    'bg-amber-500/25 border-amber-500 text-amber-100';
 
   return (
     <div className="space-y-8 pb-24">
       {/* Banner */}
-      <div className="bg-gradient-to-r from-amber-300 via-rose-300 to-red-300 border-4 border-red-400 rounded-3xl p-6 md:p-8 shadow-xl text-red-950 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="glass-card border rounded-3xl p-6 md:p-8 shadow-xl text-slate-100 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-left">
-          <span className="inline-flex items-center gap-1.5 bg-white/80 border border-red-400 rounded-full px-3.5 py-1 text-xs font-black uppercase text-red-900">
+          <span className="inline-flex items-center gap-1.5 bg-black/30 border border-red-400 rounded-full px-3.5 py-1 text-xs font-black uppercase text-red-200">
             <Zap className="w-4 h-4 text-red-600" /> Tezkor Reaksiya
           </span>
           <h2 className="text-3xl md:text-4xl font-black">
             Svetofor Reaksiyasi
           </h2>
-          <p className="text-sm md:text-base font-bold text-red-900 max-w-xl">
+          <p className="text-sm md:text-base font-bold text-slate-300 max-w-xl">
             Yashil chiroq yonganda tugmani imkon qadar tez bosing! Qizil chiroqda esa sabr qiling — bosmang! 🚦
           </p>
         </div>
@@ -133,20 +133,20 @@ export const TrafficLightGame: React.FC<TrafficGameProps> = ({ onAddStars, setti
       </div>
 
       {/* Game board */}
-      <div className="bg-white border-4 border-red-200 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
+      <div className="glass-card rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
         {/* Stats */}
         <div className="flex items-center justify-between gap-4 flex-wrap">
-          <span className="inline-flex items-center gap-1.5 bg-amber-100 border-2 border-amber-300 text-amber-950 font-black text-sm px-4 py-2 rounded-2xl">
+          <span className="inline-flex items-center gap-1.5 bg-amber-500/15 border-2 border-amber-300 text-amber-100 font-black text-sm px-4 py-2 rounded-2xl">
             <Trophy className="w-5 h-5 text-amber-600" /> Bosqich: {Math.min(round, TOTAL_ROUNDS)} / {TOTAL_ROUNDS}
           </span>
           {best !== null && (
-            <span className="inline-flex items-center gap-1.5 bg-emerald-100 border-2 border-emerald-300 text-emerald-950 font-black text-sm px-4 py-2 rounded-2xl">
+            <span className="inline-flex items-center gap-1.5 bg-emerald-500/15 border-2 border-emerald-300 text-emerald-100 font-black text-sm px-4 py-2 rounded-2xl">
               <Zap className="w-4 h-4 text-emerald-600" /> Eng tez: {best} ms
             </span>
           )}
           <button
             onClick={resetGame}
-            className="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs px-3.5 py-2 rounded-2xl border border-slate-200 cursor-pointer min-h-[44px]"
+            className="flex items-center gap-1.5 bg-slate-500/15 hover:bg-slate-500/20 text-slate-200 font-black text-xs px-3.5 py-2 rounded-2xl border border-slate-200 cursor-pointer min-h-[44px]"
           >
             <RotateCcw className="w-4 h-4" /> Qayta
           </button>
@@ -185,15 +185,15 @@ export const TrafficLightGame: React.FC<TrafficGameProps> = ({ onAddStars, setti
             className="text-center py-6 space-y-4"
           >
             <Trophy className="w-20 h-20 text-amber-500 mx-auto animate-bounce" />
-            <h3 className="text-3xl font-black text-slate-900">O'yin tugadi! 🎉</h3>
+            <h3 className="text-3xl font-black text-slate-100">O'yin tugadi! 🎉</h3>
             <p className="text-lg font-black text-emerald-700">Eng tez reaksiya: {best} ms</p>
-            <div className="inline-flex items-center gap-2 bg-amber-100 border-2 border-amber-400 px-4 py-2 rounded-full text-base font-black text-amber-950">
+            <div className="inline-flex items-center gap-2 bg-amber-500/15 border-2 border-amber-400 px-4 py-2 rounded-full text-base font-black text-amber-100">
               <Trophy className="w-5 h-5 text-amber-600" /> +{earned} Yulduz qozondingiz!
             </div>
             <div>
               <button
                 onClick={resetGame}
-                className="mt-2 inline-flex items-center gap-2 bg-red-400 hover:bg-red-500 text-red-950 font-black py-3.5 px-8 rounded-2xl shadow-[0_4px_0_#b91c1c] active:translate-y-1 active:shadow-none transition-all cursor-pointer min-h-[52px]"
+                className="mt-2 inline-flex items-center gap-2 bg-red-400 hover:bg-red-500 text-slate-900 font-black py-3.5 px-8 rounded-2xl shadow-[0_4px_0_#b91c1c] active:translate-y-1 active:shadow-none transition-all cursor-pointer min-h-[52px]"
               >
                 <RotateCcw className="w-5 h-5" /> Yana O'ynash
               </button>

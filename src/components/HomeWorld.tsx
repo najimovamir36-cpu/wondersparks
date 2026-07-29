@@ -41,7 +41,7 @@ export const HomeWorld: React.FC<HomeWorldProps> = ({
         initial={settings.calmMode ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="relative overflow-hidden bg-gradient-to-br from-emerald-100 via-teal-50 to-emerald-200 border-4 border-emerald-300 rounded-3xl p-6 shadow-lg flex flex-col items-center text-center"
+        className="glass-card relative overflow-hidden rounded-3xl p-6 shadow-lg flex flex-col items-center text-center"
       >
           {/* Suzuvchi bezak bulutlari */}
           {!settings.calmMode && [0, 1].map((k) => (
@@ -57,18 +57,18 @@ export const HomeWorld: React.FC<HomeWorldProps> = ({
           ))}
 
           <div className="w-full flex items-center justify-between mb-2 relative z-10">
-            <span className="text-xs font-black uppercase text-emerald-800 bg-emerald-200/80 px-3 py-1 rounded-full border border-emerald-300">
+            <span className="text-xs font-black uppercase text-lime-300 bg-lime-400/10 px-3 py-1 rounded-full border border-lime-400/30">
               Sizning Bog'ingiz
             </span>
-            <span className="text-xs font-bold text-emerald-900">
+            <span className="text-xs font-bold text-lime-200">
               {stars} Yulduz
             </span>
           </div>
 
-          <h3 className="text-2xl font-black text-emerald-950 mb-1 flex items-center gap-2 justify-center relative z-10">
-            <TreeDeciduous className="w-7 h-7 text-emerald-700" /> Sehrli Bilim Daraxti
+          <h3 className="text-2xl font-black text-white mb-1 flex items-center gap-2 justify-center relative z-10">
+            <TreeDeciduous className="w-7 h-7 text-lime-400" /> Sehrli Bilim Daraxti
           </h3>
-          <p className="text-xs font-bold text-emerald-800 mb-2 relative z-10">
+          <p className="text-xs font-bold text-lime-200/70 mb-2 relative z-10">
             Daraxtga bosing — uni sug'oring! Yulduz to'plagan sari u o'sadi. 🌱
           </p>
 
@@ -82,22 +82,22 @@ export const HomeWorld: React.FC<HomeWorldProps> = ({
 
           {/* Keyingi bosqichgacha progress */}
           <div className="relative z-10 w-full max-w-xs mt-2 space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-black text-emerald-900">
+            <div className="flex items-center justify-between text-xs font-black text-lime-200">
               <span>Hozirgi: {treeStage.label}</span>
               {treeStage.nextAt !== null
                 ? <span>{stars} / {treeStage.nextAt} ⭐</span>
                 : <span>Maksimal! 🌟</span>}
             </div>
-            <div className="w-full bg-white/70 h-3 rounded-full overflow-hidden border border-emerald-300">
+            <div className="w-full bg-black/40 h-3 rounded-full overflow-hidden border border-lime-400/20">
               <motion.div
-                className="h-full bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full"
+                className="h-full bg-gradient-to-r from-lime-400 to-green-500 rounded-full shadow-[0_0_12px_rgba(126,230,26,0.6)]"
                 initial={{ width: 0 }}
                 animate={{ width: `${stageProgress}%` }}
                 transition={{ duration: 0.8 }}
               />
             </div>
             {treeStage.nextAt !== null && (
-              <p className="text-[11px] font-bold text-emerald-700">
+              <p className="text-[11px] font-bold text-lime-300/70">
                 Keyingi bosqichgacha yana {Math.max(0, treeStage.nextAt - stars)} ta yulduz!
               </p>
             )}
@@ -108,10 +108,10 @@ export const HomeWorld: React.FC<HomeWorldProps> = ({
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-2xl md:text-3xl font-black text-amber-950">
+            <h3 className="text-2xl md:text-3xl font-black text-white">
               Sehrli Orollarni Kashf Eting
             </h3>
-            <p className="text-xs md:text-sm font-bold text-amber-800">
+            <p className="text-xs md:text-sm font-bold text-lime-200/70">
               Sarguzashtga sho'ng'ish uchun istalgan orolga bosing!
             </p>
           </div>
@@ -130,27 +130,30 @@ export const HomeWorld: React.FC<HomeWorldProps> = ({
                 soundFx.pop(settings.soundEnabled);
                 onNavigate(island.id);
               }}
-              className={`relative overflow-hidden rounded-3xl bg-gradient-to-br ${island.bg} border-4 ${island.border} p-6 shadow-xl cursor-pointer flex flex-col justify-between group min-h-[190px]`}
+              className="glass-card relative overflow-hidden rounded-3xl p-6 shadow-xl cursor-pointer flex flex-col justify-between group min-h-[190px] hover:border-lime-400/40"
             >
-              <div className="flex items-start justify-between mb-3">
-                <div className="p-3 bg-white/80 rounded-2xl shadow-sm">
+              {/* Orolning rangli porlashi (bezak) */}
+              <div className={`absolute -top-10 -right-10 w-32 h-32 rounded-full blur-2xl opacity-30 bg-gradient-to-br ${island.bg} pointer-events-none`} />
+
+              <div className="relative z-10 flex items-start justify-between mb-3">
+                <div className="p-3 bg-lime-400/10 border border-lime-400/25 rounded-2xl shadow-sm">
                   <VectorIcon name={island.iconKey} className="w-8 h-8" />
                 </div>
-                <span className="text-xs font-black bg-white/90 text-slate-950 border border-black/10 px-3 py-1 rounded-full shadow-sm">
+                <span className="text-xs font-black bg-lime-400/15 text-lime-300 border border-lime-400/30 px-3 py-1 rounded-full shadow-sm">
                   {island.starsAward}
                 </span>
               </div>
 
-              <div>
-                <h4 className="text-2xl font-black text-slate-950 mb-1 leading-tight">
+              <div className="relative z-10">
+                <h4 className="text-2xl font-black text-white mb-1 leading-tight">
                   {island.title}
                 </h4>
-                <p className="text-xs font-bold text-slate-900/90 leading-normal">
+                <p className="text-xs font-bold text-slate-300/90 leading-normal">
                   {island.desc}
                 </p>
               </div>
 
-              <div className="mt-4 flex items-center justify-end font-black text-xs text-slate-950 group-hover:translate-x-1 transition-transform">
+              <div className="relative z-10 mt-4 flex items-center justify-end font-black text-xs text-lime-300 group-hover:translate-x-1 transition-transform">
                 Orolga Kirish →
               </div>
             </motion.div>

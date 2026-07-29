@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { NavigationPage } from '../types';
 import { soundFx } from '../lib/sound';
-import { Home, ShieldCheck, Sparkles, BookMarked, Compass, Music, Gamepad2, Trophy, LucideIcon } from 'lucide-react';
+import { Home, ShieldCheck, Sparkles, BookMarked, Compass, Music, Gamepad2, Flame, Trophy, LucideIcon } from 'lucide-react';
 
 interface NavigationNavProps {
   currentPage: NavigationPage;
@@ -23,6 +23,7 @@ export const NavigationNav: React.FC<NavigationNavProps> = ({
     { id: 'explorer', label: 'Sayohat', IconComponent: Compass, bg: 'bg-indigo-400', border: 'border-indigo-600' },
     { id: 'sound-studio', label: 'Musiqa', IconComponent: Music, bg: 'bg-purple-400', border: 'border-purple-600' },
     { id: 'games', label: "O'yinlar", IconComponent: Gamepad2, bg: 'bg-emerald-400', border: 'border-emerald-600' },
+    { id: 'klub', label: 'Klub', IconComponent: Flame, bg: 'bg-orange-400', border: 'border-orange-600' },
     { id: 'badge-vault', label: 'Nishonlar', IconComponent: Trophy, bg: 'bg-yellow-400', border: 'border-yellow-600' },
   ];
 
@@ -31,7 +32,7 @@ export const NavigationNav: React.FC<NavigationNavProps> = ({
       aria-label="Asosiy navigatsiya"
       className="fixed bottom-3 left-1/2 -translate-x-1/2 z-50 w-[96%] max-w-4xl"
     >
-      <div className="bg-white/95 backdrop-blur-lg border-4 border-amber-300 rounded-3xl p-2 shadow-2xl shadow-amber-900/10 flex items-center justify-around gap-1 md:gap-2">
+      <div className="bg-[#0c140b]/90 backdrop-blur-lg border border-lime-400/25 rounded-3xl p-2 shadow-2xl shadow-black/50 flex items-center justify-around gap-1 md:gap-2">
         {navItems.map((item) => {
           const isActive = currentPage === item.id;
           const Icon = item.IconComponent;
@@ -46,8 +47,8 @@ export const NavigationNav: React.FC<NavigationNavProps> = ({
               aria-current={isActive ? 'page' : undefined}
               className={`relative flex-1 flex flex-col items-center justify-center py-2.5 px-1 md:px-3 rounded-2xl min-h-[56px] transition-all cursor-pointer ${
                 isActive
-                  ? `${item.bg} text-slate-950 font-black shadow-[0_4px_0_rgba(0,0,0,0.2)] -translate-y-1`
-                  : 'hover:bg-amber-100/80 text-amber-950 font-bold'
+                  ? 'bg-gradient-to-b from-lime-400 to-green-500 text-green-100 font-black shadow-[0_0_18px_rgba(126,230,26,0.45)] -translate-y-1'
+                  : 'hover:bg-lime-400/10 text-lime-100/70 font-bold'
               }`}
             >
               <motion.div
@@ -64,7 +65,7 @@ export const NavigationNav: React.FC<NavigationNavProps> = ({
               {isActive && (
                 <motion.div
                   layoutId="activeIndicator"
-                  className="absolute -top-1 w-3 h-3 bg-white border-2 border-amber-500 rounded-full"
+                  className="absolute -top-1 w-3 h-3 bg-lime-500/25 border-2 border-green-600 rounded-full shadow-[0_0_10px_rgba(126,230,26,0.8)]"
                 />
               )}
             </button>

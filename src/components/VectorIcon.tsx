@@ -108,7 +108,7 @@ export const VectorIcon: React.FC<VectorIconProps> = ({ name, className = "w-6 h
   }
 
   if (iconKey.includes('lock') || iconKey === '🔒') {
-    return <Lock className={`text-slate-700 ${className}`} size={size} />;
+    return <Lock className={`text-slate-300 ${className}`} size={size} />;
   }
 
   if (iconKey.includes('phone') || iconKey === '📱' || iconKey === '📞') {

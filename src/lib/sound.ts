@@ -215,3 +215,48 @@ export function stopSpeaking() {
     window.speechSynthesis.cancel();
   }
 }
+
+// --- Raqs uchun quvnoq takrorlanuvchi musiqa ---
+let danceInterval: number | null = null;
+
+// C5 E5 G5 E5 D5 F5 A5 G5 — bolalarbop shodon ohang
+const DANCE_MELODY = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99];
+const DANCE_NOTE_MS = 250;
+
+function playDanceNote(freq: number, gainPeak: number) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  try {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(gainPeak, ctx.currentTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.22);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.24);
+  } catch (e) {}
+}
+
+export function startDanceMusic(soundEnabled: boolean = true) {
+  if (!soundEnabled) return;
+  stopDanceMusic();
+  getAudioContext();
+  let i = 0;
+  danceInterval = window.setInterval(() => {
+    const note = DANCE_MELODY[i % DANCE_MELODY.length];
+    playDanceNote(note, 0.11); // asosiy ohang
+    if (i % 2 === 0) playDanceNote(note / 2, 0.06); // yengil bas
+    i++;
+  }, DANCE_NOTE_MS);
+}
+
+export function stopDanceMusic() {
+  if (danceInterval !== null) {
+    window.clearInterval(danceInterval);
+    danceInterval = null;
+  }
+}
