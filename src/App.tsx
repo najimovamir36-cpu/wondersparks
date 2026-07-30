@@ -15,6 +15,7 @@ import { GamesPage } from './components/GamesPage';
 import { KlubPage } from './components/KlubPage';
 import { BadgeVaultPage } from './components/BadgeVaultPage';
 import { SettingsModal } from './components/SettingsModal';
+import { WelcomeModal } from './components/WelcomeModal';
 import { usePersistentState } from './lib/usePersistentState';
 import { touchStreak, getStreak, addMinute } from './lib/gamification';
 
@@ -28,6 +29,8 @@ export default function App() {
   const [customBadges, setCustomBadges] = usePersistentState<CustomBadge[]>('wondersparks_custom_badges', []);
   const [streak, setStreak] = useState(() => getStreak().count);
   const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
+  // Har safar sayt ochilganda/refreshda ko'rsatiladi (storage ishlatilmaydi)
+  const [welcomeOpen, setWelcomeOpen] = useState<boolean>(true);
 
   const [settings, setSettings] = usePersistentState<UserSettings>('wondersparks_settings', {
     soundEnabled: true,
@@ -246,6 +249,9 @@ export default function App() {
         onNavigate={(page) => setCurrentPage(page)}
         soundEnabled={settings.soundEnabled}
       />
+
+      {/* Premium Welcome Modal — har ochilishda chiqadi, faqat tugma bilan yopiladi */}
+      <WelcomeModal open={welcomeOpen} onClose={() => setWelcomeOpen(false)} />
 
       {/* Settings & Accessibility Modal */}
       <SettingsModal

@@ -223,6 +223,7 @@ export const LEARNING_TOPICS: LearningTopic[] = [
         safetyTip: "Guqurt, zaqchira, sham va gaz plitasiga kattalarsiz hech qachon tegmang!",
         funFact: "Olov yonishi uchun uchta narsa kerak: Yonilg'i, Issiqlik va Kislorod (havo)!",
         didYouKnow: "Bilasizmi? Qadimda insonlar olovni chaqmoq chaqqan daraxtlardan olishgan!",
+        videoUrl: '/videos/fire-1.mp4',
         miniMission: {
           title: "Olov Sabog'i",
           description: "Anvar uydagi gugurtni ko'rib qoldi. U nima qilishi kerak?",
@@ -254,6 +255,7 @@ export const LEARNING_TOPICS: LearningTopic[] = [
         safetyTip: "Favqulodda raqamlarga faqat va faqat haqiqiy xavf tug'ilgandagina qo'ng'iroq qilinadi. Hazillashish taqiqlanadi!",
         funFact: "O'zbekiston yong'in o'chirish mashinalari yorqin qizil rangda bo'lib, baland sirena ovoziga ega!",
         didYouKnow: "Bilasizmi? Qo'ng'iroq qilganda o'z ismingiz va uyingiz manzilini aniq aytishingiz kerak!",
+        videoUrl: '/videos/fire-2.mp4',
         miniMission: {
           title: "Raqamni Yodla",
           description: "Yong me'yorida qaysi sehrli qutqaruv raqamiga teramiz?",

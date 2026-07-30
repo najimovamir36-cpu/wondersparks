@@ -235,37 +235,218 @@ const StatsView: React.FC<{ stars: number; gems: number; streak: number; badges:
   );
 
   const downloadCertificate = () => {
+    const W = 1480, H = 1040;
     const canvas = document.createElement('canvas');
-    canvas.width = 1000; canvas.height = 700;
+    canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    // Fon
-    ctx.fillStyle = '#0b140b'; ctx.fillRect(0, 0, 1000, 700);
-    const g = ctx.createRadialGradient(500, 0, 50, 500, 300, 700);
-    g.addColorStop(0, 'rgba(126,230,26,0.25)'); g.addColorStop(1, 'rgba(126,230,26,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 1000, 700);
-    // Ramka
-    ctx.strokeStyle = '#7ee61a'; ctx.lineWidth = 8;
-    ctx.strokeRect(30, 30, 940, 640);
-    // Matn
-    ctx.textAlign = 'center'; ctx.fillStyle = '#7ee61a';
-    ctx.font = 'bold 42px Arial';
-    ctx.fillText('WonderSparks — SERTIFIKAT', 500, 140);
-    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Arial';
-    ctx.fillText('Ushbu sertifikat quyidagi yosh izlanuvchiga', 500, 230);
-    ctx.fillText('faol o\'qishi va yutuqlari uchun taqdim etiladi', 500, 275);
-    ctx.fillStyle = '#a3f04d'; ctx.font = 'bold 60px Arial';
-    ctx.fillText(certName || 'Bilimdon Qahramon', 500, 380);
-    ctx.fillStyle = '#e6f5e0'; ctx.font = 'bold 28px Arial';
-    ctx.fillText(`⭐ ${stars} yulduz    🔥 ${streak} kun seriya    🏅 ${unlockedBadges} nishon`, 500, 470);
-    ctx.fillText(`📚 ${lessons} saboq    ⏱️ ${minutes} daqiqa`, 500, 515);
-    ctx.fillStyle = '#7ee61a'; ctx.font = 'bold 26px Arial';
-    ctx.fillText(new Date().toLocaleDateString('uz-UZ'), 500, 600);
-    ctx.fillStyle = '#94a3b8'; ctx.font = '20px Arial';
-    ctx.fillText('wondersparks.app', 500, 640);
-    const url = canvas.toDataURL('image/png');
+
+    const A = (getComputedStyle(document.documentElement).getPropertyValue('--ws-accent').trim() || '#7ee61a');
+    const cx = W / 2;
+
+    // --- Fon ---
+    ctx.fillStyle = '#0a0f0a'; ctx.fillRect(0, 0, W, H);
+    let g = ctx.createRadialGradient(cx, -40, 60, cx, 360, 900);
+    g.addColorStop(0, 'rgba(126,230,26,0.16)'); g.addColorStop(1, 'rgba(10,15,10,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // burchak yon panellari
+    ctx.fillStyle = 'rgba(255,255,255,0.02)';
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(230, 0); ctx.lineTo(120, H / 2); ctx.lineTo(230, H); ctx.lineTo(0, H); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(W - 230, 0); ctx.lineTo(W - 120, H / 2); ctx.lineTo(W - 230, H); ctx.lineTo(W, H); ctx.fill();
+
+    // --- Yashil burchakli ramka ---
+    ctx.strokeStyle = A; ctx.lineWidth = 4; ctx.shadowColor = A; ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.moveTo(70, 130); ctx.lineTo(70, 40); ctx.lineTo(cx - 120, 40); ctx.lineTo(cx - 60, 95);
+    ctx.moveTo(cx + 120, 40); ctx.lineTo(W - 70, 40); ctx.lineTo(W - 70, 130);
+    ctx.moveTo(W - 70, H - 130); ctx.lineTo(W - 70, H - 40); ctx.lineTo(cx + 120, H - 40);
+    ctx.moveTo(cx - 120, H - 40); ctx.lineTo(70, H - 40); ctx.lineTo(70, H - 130);
+    ctx.stroke();
+    // ichki yon "shevron"
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(110, 190); ctx.lineTo(40, H / 2); ctx.lineTo(110, H - 190); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(W - 110, 190); ctx.lineTo(W - 40, H / 2); ctx.lineTo(W - 110, H - 190); ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    ctx.textAlign = 'center';
+
+    // --- Spark logo (4 nurli yulduz) ---
+    const spark = (sx: number, sy: number, s: number, col: string) => {
+      ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy - s); ctx.quadraticCurveTo(sx + s * 0.18, sy - s * 0.18, sx + s, sy);
+      ctx.quadraticCurveTo(sx + s * 0.18, sy + s * 0.18, sx, sy + s);
+      ctx.quadraticCurveTo(sx - s * 0.18, sy + s * 0.18, sx - s, sy);
+      ctx.quadraticCurveTo(sx - s * 0.18, sy - s * 0.18, sx, sy - s);
+      ctx.fill();
+    };
+    spark(cx, 100, 34, A);
+    spark(cx + 34, 80, 12, '#ffffff');
+
+    // WonderSparks
+    ctx.font = '800 40px Arial';
+    ctx.textAlign = 'center';
+    const wm = ctx.measureText('Wonder'); const sm = ctx.measureText('Sparks');
+    const totalW = wm.width + sm.width; const startX = cx - totalW / 2;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffffff'; ctx.fillText('Wonder', startX, 185);
+    ctx.fillStyle = A; ctx.fillText('Sparks', startX + wm.width, 185);
+    ctx.textAlign = 'center';
+
+    // SERTIFIKAT
+    ctx.fillStyle = '#ffffff'; ctx.font = '900 130px Arial';
+    ctx.fillText('SERTIFIKAT', cx, 320);
+    // yashil porlash chizig'i
+    g = ctx.createLinearGradient(cx - 380, 0, cx + 380, 0);
+    g.addColorStop(0, 'rgba(126,230,26,0)'); g.addColorStop(0.5, A); g.addColorStop(1, 'rgba(126,230,26,0)');
+    ctx.fillStyle = g; ctx.fillRect(cx - 380, 350, 760, 4);
+
+    // Subtitle
+    ctx.fillStyle = '#e6f5e0'; ctx.font = '600 34px Arial';
+    ctx.fillText('Ushbu sertifikat quyidagi yosh izlanuvchiga', cx, 420);
+    ctx.fillText('faol o‘qishi va yutuqlari uchun taqdim etiladi', cx, 465);
+
+    // Ism
+    ctx.fillStyle = A; ctx.font = '900 82px Arial'; ctx.shadowColor = A; ctx.shadowBlur = 20;
+    ctx.fillText((certName || 'Bilimdon Qahramon').toUpperCase(), cx, 560);
+    ctx.shadowBlur = 0;
+
+    // Divider + romb
+    ctx.strokeStyle = 'rgba(126,230,26,0.4)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cx - 260, 600); ctx.lineTo(cx - 30, 600); ctx.moveTo(cx + 30, 600); ctx.lineTo(cx + 260, 600); ctx.stroke();
+    ctx.fillStyle = A; ctx.save(); ctx.translate(cx, 600); ctx.rotate(Math.PI / 4); ctx.fillRect(-7, -7, 14, 14); ctx.restore();
+
+    // --- 5 ta ko'rsatkich ---
+    const stats: [string, string, string][] = [
+      ['star', String(stars), 'YULDUZ'],
+      ['flame', String(streak), 'KUN SERIYA'],
+      ['medal', String(unlockedBadges), 'NISHON'],
+      ['page', String(lessons), 'SABOQ'],
+      ['clock', String(minutes), 'DAQIQA'],
+    ];
+    const colW = 200; const rowY = 690; const startCol = cx - (colW * 5) / 2 + colW / 2;
+    ctx.strokeStyle = A; ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    const icon = (kind: string, ix: number, iy: number) => {
+      ctx.save(); ctx.strokeStyle = A; ctx.fillStyle = A; ctx.lineWidth = 3.5;
+      if (kind === 'star') {
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a1 = -Math.PI / 2 + i * (2 * Math.PI / 5); const a2 = a1 + Math.PI / 5;
+          const R = 18, r = 8;
+          ctx[i === 0 ? 'moveTo' : 'lineTo'](ix + Math.cos(a1) * R, iy + Math.sin(a1) * R);
+          ctx.lineTo(ix + Math.cos(a2) * r, iy + Math.sin(a2) * r);
+        }
+        ctx.closePath(); ctx.stroke();
+      } else if (kind === 'flame') {
+        ctx.beginPath(); ctx.moveTo(ix, iy - 20);
+        ctx.quadraticCurveTo(ix + 16, iy - 4, ix + 12, iy + 8);
+        ctx.quadraticCurveTo(ix + 10, iy + 20, ix, iy + 20);
+        ctx.quadraticCurveTo(ix - 10, iy + 20, ix - 12, iy + 8);
+        ctx.quadraticCurveTo(ix - 14, iy - 2, ix, iy - 20); ctx.stroke();
+      } else if (kind === 'medal') {
+        ctx.beginPath(); ctx.moveTo(ix - 9, iy - 20); ctx.lineTo(ix - 3, iy - 2); ctx.moveTo(ix + 9, iy - 20); ctx.lineTo(ix + 3, iy - 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(ix, iy + 6, 13, 0, Math.PI * 2); ctx.stroke();
+      } else if (kind === 'page') {
+        ctx.beginPath(); ctx.moveTo(ix - 13, iy - 17); ctx.lineTo(ix + 7, iy - 17); ctx.lineTo(ix + 14, iy - 10); ctx.lineTo(ix + 14, iy + 18); ctx.lineTo(ix - 13, iy + 18); ctx.closePath(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ix - 6, iy - 3); ctx.lineTo(ix + 8, iy - 3); ctx.moveTo(ix - 6, iy + 6); ctx.lineTo(ix + 8, iy + 6); ctx.stroke();
+      } else if (kind === 'clock') {
+        ctx.beginPath(); ctx.arc(ix, iy + 3, 15, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ix - 6, iy - 18); ctx.lineTo(ix + 6, iy - 18); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(ix, iy + 3); ctx.lineTo(ix, iy - 5); ctx.moveTo(ix, iy + 3); ctx.lineTo(ix + 8, iy + 3); ctx.stroke();
+      }
+      ctx.restore();
+    };
+    stats.forEach((s, i) => {
+      const colX = startCol + i * colW;
+      icon(s[0], colX - 34, rowY + 14);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#ffffff'; ctx.font = '800 40px Arial';
+      ctx.fillText(s[1], colX - 8, rowY + 2);
+      ctx.fillStyle = A; ctx.font = '700 20px Arial';
+      ctx.fillText(s[2], colX - 8, rowY + 34);
+      ctx.textAlign = 'center';
+      if (i < stats.length - 1) {
+        ctx.strokeStyle = 'rgba(126,230,26,0.35)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(colX + colW / 2 - 10, rowY - 26); ctx.lineTo(colX + colW / 2 - 10, rowY + 34); ctx.stroke();
+      }
+    });
+
+    // Sana + url
+    const d = new Date();
+    const dateStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    ctx.fillStyle = A; ctx.font = '700 30px Arial'; ctx.fillText(dateStr, cx, 790);
+    ctx.strokeStyle = 'rgba(126,230,26,0.4)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(cx - 170, 805); ctx.lineTo(cx - 60, 805); ctx.moveTo(cx + 60, 805); ctx.lineTo(cx + 170, 805); ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = '600 22px Arial'; ctx.fillText('wondersparks.app', cx, 832);
+
+    // --- Imzo (chap past) ---
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(180, 880);
+    ctx.bezierCurveTo(230, 840, 250, 920, 300, 875);
+    ctx.bezierCurveTo(340, 845, 360, 905, 410, 870);
+    ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.font = '800 22px Arial'; ctx.textAlign = 'left';
+    ctx.fillText('WONDERSPARKS JAMOASI', 180, 935);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '600 18px Arial';
+    ctx.fillText('Ta’lim va rivojlanish uchun', 180, 965);
+    ctx.textAlign = 'center';
+
+    // --- Oltin muhr (markaz past) ---
+    const sealX = cx, sealY = 910, sealR = 78;
+    const gold = ctx.createRadialGradient(sealX - 20, sealY - 20, 10, sealX, sealY, sealR);
+    gold.addColorStop(0, '#fde68a'); gold.addColorStop(0.5, '#d4a017'); gold.addColorStop(1, '#8a5a00');
+    // tishli chekka
+    ctx.fillStyle = '#b8860b';
+    ctx.beginPath();
+    for (let i = 0; i < 40; i++) {
+      const a = (i / 40) * Math.PI * 2; const rr = i % 2 === 0 ? sealR + 8 : sealR;
+      ctx[i === 0 ? 'moveTo' : 'lineTo'](sealX + Math.cos(a) * rr, sealY + Math.sin(a) * rr);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(sealX, sealY, sealR, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sealX, sealY, sealR - 12, 0, Math.PI * 2); ctx.stroke();
+    spark(sealX, sealY - 2, 22, '#fff8e1'); spark(sealX + 20, sealY - 18, 8, '#ffffff');
+    // aylana matn
+    const arcText = (txt: string, r: number, a0: number, a1: number, flip: boolean) => {
+      ctx.save(); ctx.fillStyle = '#5a3d00'; ctx.font = '800 13px Arial'; ctx.textAlign = 'center';
+      const step = (a1 - a0) / (txt.length - 1);
+      for (let i = 0; i < txt.length; i++) {
+        const a = a0 + step * i; ctx.save();
+        ctx.translate(sealX + Math.cos(a) * r, sealY + Math.sin(a) * r);
+        ctx.rotate(a + (flip ? -Math.PI / 2 : Math.PI / 2));
+        ctx.fillText(txt[i], 0, 0); ctx.restore();
+      }
+      ctx.restore();
+    };
+    arcText('WONDERSPARKS', sealR - 22, Math.PI * 1.25, Math.PI * 1.75, false);
+    arcText('RASMIY SERTIFIKAT', sealR - 22, Math.PI * 0.78, Math.PI * 0.22, true);
+
+    // --- QR + raqam (o'ng past) ---
+    const qx = W - 340, qy = 850, qs = 120;
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(qx, qy, qs, qs);
+    const cells = 15, cell = qs / cells;
+    ctx.fillStyle = '#0a0f0a';
+    let seed = stars * 31 + minutes * 17 + lessons * 7 + unlockedBadges * 13 + 12345;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    for (let r = 0; r < cells; r++) for (let c = 0; c < cells; c++) { if (rnd() > 0.55) ctx.fillRect(qx + c * cell, qy + r * cell, cell, cell); }
+    // burchak markerlari
+    const marker = (mx: number, my: number) => {
+      ctx.fillStyle = '#0a0f0a'; ctx.fillRect(mx, my, cell * 4, cell * 4);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(mx + cell, my + cell, cell * 2, cell * 2);
+      ctx.fillStyle = '#0a0f0a'; ctx.fillRect(mx + cell * 1.5, my + cell * 1.5, cell, cell);
+    };
+    marker(qx, qy); marker(qx + qs - cell * 4, qy); marker(qx, qy + qs - cell * 4);
+    // raqam
+    const num = String((stars * 31 + minutes * 17 + lessons * 7 + unlockedBadges * 13) % 1000000).padStart(6, '0');
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    ctx.textAlign = 'center'; ctx.fillStyle = '#e6f5e0'; ctx.font = '700 22px Arial';
+    ctx.fillText(`WS-${iso}-${num}`, qx + qs / 2, qy + qs + 34);
+    ctx.fillStyle = A; ctx.font = '700 16px Arial';
+    ctx.fillText('SERTIFIKAT RAQAMI', qx + qs / 2, qy + qs + 58);
+
+    const out = canvas.toDataURL('image/png');
     const a = document.createElement('a');
-    a.href = url; a.download = 'wondersparks-sertifikat.png'; a.click();
+    a.href = out; a.download = 'wondersparks-sertifikat.png'; a.click();
   };
 
   return (
