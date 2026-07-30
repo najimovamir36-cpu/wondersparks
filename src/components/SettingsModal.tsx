@@ -138,6 +138,25 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           </div>
 
+          {/* Mavzu rangi */}
+          <div className="mt-4 p-4 bg-lime-500/10 rounded-2xl border-2 border-lime-500/20">
+            <p className="font-black text-lime-100 text-base mb-2">Mavzu Rangi 🎨</p>
+            <div className="flex gap-3 justify-center">
+              {([['green', '#7ee61a'], ['blue', '#38bdf8'], ['purple', '#a78bfa'], ['pink', '#f472b6'], ['orange', '#fb923c']] as const).map(([v, hex]) => {
+                const active = (settings.accent || 'green') === v;
+                return (
+                  <button
+                    key={v}
+                    onClick={() => { soundFx.chime(settings.soundEnabled); onUpdateSettings({ accent: v }); }}
+                    aria-label={`${v} rang`}
+                    className={`w-11 h-11 rounded-full cursor-pointer transition-all ${active ? 'ring-4 ring-white/70 scale-110' : 'ring-2 ring-white/20'}`}
+                    style={{ background: hex }}
+                  />
+                );
+              })}
+            </div>
+          </div>
+
           {/* Shrift o'lchami */}
           <div className="mt-4 p-4 bg-cyan-500/10 rounded-2xl border-2 border-cyan-500/20">
             <p className="font-black text-cyan-100 text-base mb-2">Shrift O'lchami</p>

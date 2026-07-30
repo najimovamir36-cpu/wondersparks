@@ -15,6 +15,7 @@ export interface StreakState {
   count: number;
   lastActive: string;
   best: number;
+  freezes: number;
 }
 
 const STREAK_KEY = 'wondersparks_streak';
@@ -22,9 +23,23 @@ const STREAK_KEY = 'wondersparks_streak';
 export function getStreak(): StreakState {
   try {
     const s = localStorage.getItem(STREAK_KEY);
-    if (s) return JSON.parse(s);
+    if (s) return { freezes: 0, ...JSON.parse(s) };
   } catch {}
-  return { count: 0, lastActive: '', best: 0 };
+  return { count: 0, lastActive: '', best: 0, freezes: 0 };
+}
+
+function saveStreak(st: StreakState) {
+  try {
+    localStorage.setItem(STREAK_KEY, JSON.stringify(st));
+    window.dispatchEvent(new Event('wondersparks:progress'));
+  } catch {}
+}
+
+// Muzlatgich qo'shish (do'kondan sotib olinganda)
+export function addStreakFreeze(n = 1) {
+  const st = getStreak();
+  st.freezes += n;
+  saveStreak(st);
 }
 
 // Har faoliyatda chaqiriladi: bugungi kunni seriyaga qo'shadi
@@ -32,17 +47,18 @@ export function touchStreak(): StreakState {
   const st = getStreak();
   const today = todayKey();
   if (st.lastActive === today) return st; // bugun allaqachon hisoblangan
-  if (st.lastActive === yesterdayKey()) {
+  if (st.lastActive === yesterdayKey() || st.lastActive === '') {
+    st.count += 1;
+  } else if (st.freezes > 0) {
+    // Kun o'tkazib yuborilgan, lekin muzlatgich bor — seriya saqlanadi
+    st.freezes -= 1;
     st.count += 1;
   } else {
-    st.count = 1; // uzilish yoki birinchi marta
+    st.count = 1; // uzilish
   }
   st.lastActive = today;
   st.best = Math.max(st.best, st.count);
-  try {
-    localStorage.setItem(STREAK_KEY, JSON.stringify(st));
-    window.dispatchEvent(new Event('wondersparks:progress'));
-  } catch {}
+  saveStreak(st);
   return st;
 }
 

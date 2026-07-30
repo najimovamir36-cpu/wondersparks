@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { Gamepad2, Recycle, Zap, Brain, Calculator, Languages } from 'lucide-react';
+import { Gamepad2, Recycle, Zap, Brain, Calculator, Languages, Palette } from 'lucide-react';
 import { UserSettings } from '../types';
 import { soundFx } from '../lib/sound';
 import { WasteSortGame } from './WasteSortGame';
@@ -8,13 +8,14 @@ import { TrafficLightGame } from './TrafficLightGame';
 import { MemoryGame } from './MemoryGame';
 import { MathGame } from './MathGame';
 import { FlashcardsGame } from './FlashcardsGame';
+import { SimonGame } from './SimonGame';
 
 interface GamesPageProps {
   onAddStars: (amount: number) => void;
   settings: UserSettings;
 }
 
-type GameId = 'waste' | 'traffic' | 'memory' | 'math' | 'flashcards';
+type GameId = 'waste' | 'traffic' | 'memory' | 'math' | 'flashcards' | 'simon';
 
 const GAMES: { id: GameId; title: string; desc: string; Icon: typeof Recycle; bg: string; border: string }[] = [
   { id: 'waste', title: 'Chiqindilarni Saralash', desc: 'Chiqindini to\'g\'ri qutiga joylang', Icon: Recycle, bg: 'from-emerald-400 to-teal-400', border: 'border-emerald-500' },
@@ -22,6 +23,7 @@ const GAMES: { id: GameId; title: string; desc: string; Icon: typeof Recycle; bg
   { id: 'memory', title: 'Xotira: Juftlikni Top', desc: 'Bir xil kartalarni toping', Icon: Brain, bg: 'from-violet-400 to-purple-500', border: 'border-violet-500' },
   { id: 'math', title: 'Matematika Blits', desc: 'Tez hisoblang!', Icon: Calculator, bg: 'from-sky-400 to-blue-500', border: 'border-sky-500' },
   { id: 'flashcards', title: 'Ingliz Tili So\'zlari', desc: 'So\'z kartalari bilan o\'rganing', Icon: Languages, bg: 'from-teal-400 to-cyan-500', border: 'border-teal-500' },
+  { id: 'simon', title: 'Rang Ketma-ketligi', desc: 'Ranglarni eslab takrorlang', Icon: Palette, bg: 'from-pink-400 to-rose-500', border: 'border-pink-500' },
 ];
 
 export const GamesPage: React.FC<GamesPageProps> = ({ onAddStars, settings }) => {
@@ -68,6 +70,15 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onAddStars, settings }) =>
       <div className="space-y-4">
         <BackBar onBack={() => { soundFx.pop(settings.soundEnabled); setActiveGame(null); }} />
         <FlashcardsGame onAddStars={onAddStars} settings={settings} />
+      </div>
+    );
+  }
+
+  if (activeGame === 'simon') {
+    return (
+      <div className="space-y-4">
+        <BackBar onBack={() => { soundFx.pop(settings.soundEnabled); setActiveGame(null); }} />
+        <SimonGame onAddStars={onAddStars} settings={settings} />
       </div>
     );
   }

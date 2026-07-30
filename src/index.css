@@ -8,9 +8,13 @@
   }
 }
 
-/* Duolingo uslubidagi qorong'i + neon yashil mavzu */
+/* Duolingo uslubidagi qorong'i + neon mavzu (accent rang o'zgartiriladi) */
 :root {
   --ws-bg: #0a0f0a;
+  --ws-accent: #7ee61a;
+  --ws-accent-rgb: 126, 230, 26;
+  --ws-accent-dark: #4e9a0b;
+  --ws-accent-deep: #10250a;
   --ws-green: #7ee61a;
   --ws-green-soft: #a3f04d;
 }
@@ -27,26 +31,26 @@
 /* Sahifa foni: tepadan yashil porlash */
 .ws-app-bg {
   background:
-    radial-gradient(120% 80% at 50% -10%, rgba(126, 230, 26, 0.22) 0%, rgba(126, 230, 26, 0.06) 30%, transparent 60%),
+    radial-gradient(120% 80% at 50% -10%, rgba(var(--ws-accent-rgb), 0.22) 0%, rgba(var(--ws-accent-rgb), 0.06) 30%, transparent 60%),
     linear-gradient(180deg, #0d140c 0%, #0a0f0a 45%, #070a07 100%);
   background-attachment: fixed;
 }
 
-/* Neon yashil tugma */
+/* Neon accent tugma */
 .ws-neon-btn {
-  background: linear-gradient(180deg, #8ff02a 0%, #6fce12 100%);
-  color: #10250a;
-  box-shadow: 0 6px 0 #4e9a0b, 0 10px 24px -6px rgba(126, 230, 26, 0.5);
+  background: linear-gradient(180deg, var(--ws-accent) 0%, var(--ws-accent-dark) 100%);
+  color: var(--ws-accent-deep);
+  box-shadow: 0 6px 0 var(--ws-accent-dark), 0 10px 24px -6px rgba(var(--ws-accent-rgb), 0.5);
 }
 .ws-neon-btn:active {
   transform: translateY(3px);
-  box-shadow: 0 3px 0 #4e9a0b, 0 6px 16px -6px rgba(126, 230, 26, 0.4);
+  box-shadow: 0 3px 0 var(--ws-accent-dark), 0 6px 16px -6px rgba(var(--ws-accent-rgb), 0.4);
 }
 
 /* Neon matn porlashi */
 .ws-neon-text {
-  color: var(--ws-green);
-  text-shadow: 0 0 18px rgba(126, 230, 26, 0.55);
+  color: var(--ws-accent);
+  text-shadow: 0 0 18px rgba(var(--ws-accent-rgb), 0.55);
 }
 
 .floating {

@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { Target, Trophy, ShoppingBag, BarChart3, Flame, Star, Gem, Check, Award, Download } from 'lucide-react';
 import { SparkyHat, UserSettings, Badge } from '../types';
 import { soundFx } from '../lib/sound';
-import { getDailyQuests, claimQuest, getStreak, getMinutes } from '../lib/gamification';
+import { getDailyQuests, claimQuest, getStreak, getMinutes, addStreakFreeze } from '../lib/gamification';
 import confetti from 'canvas-confetti';
 
 interface KlubPageProps {
@@ -45,6 +45,7 @@ export const KlubPage: React.FC<KlubPageProps> = ({
 }) => {
   const [tab, setTab] = useState<Tab>('quests');
   const [quests, setQuests] = useState(() => getDailyQuests());
+  const [freezes, setFreezes] = useState(() => getStreak().freezes);
 
   const refreshQuests = () => setQuests(getDailyQuests());
 
@@ -150,6 +151,25 @@ export const KlubPage: React.FC<KlubPageProps> = ({
         <div className="space-y-3">
           <div className="glass-card rounded-2xl p-3 flex items-center justify-center gap-2 font-black text-cyan-300">
             <Gem className="w-5 h-5" /> Sizda {gems} ta tanga bor
+          </div>
+
+          {/* Streak muzlatgich (sarfланuvchi) */}
+          <div className="glass-card rounded-2xl p-4 flex items-center gap-4">
+            <span className="text-4xl">🧊</span>
+            <div className="flex-1 min-w-0">
+              <p className="font-black text-slate-100">Streak Muzlatgich</p>
+              <p className="text-xs font-bold text-slate-400">Bir kun o'tkazib yuborsangiz, seriyangizni saqlaydi. Sizda: {freezes} ta</p>
+            </div>
+            <button
+              onClick={() => {
+                if (gems >= 50) { onEarnGems(-50); addStreakFreeze(1); setFreezes(f => f + 1); soundFx.fanfare(settings.soundEnabled); }
+                else soundFx.pop(settings.soundEnabled);
+              }}
+              disabled={gems < 50}
+              className={`px-3.5 py-2 rounded-xl font-black text-xs flex items-center gap-1 cursor-pointer ${gems < 50 ? 'bg-white/5 text-slate-500 border border-slate-700' : 'ws-neon-btn'}`}
+            >
+              <Gem className="w-3.5 h-3.5" /> 50
+            </button>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {SHOP_HATS.map(h => {

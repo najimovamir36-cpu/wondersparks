@@ -60,6 +60,23 @@ export default function App() {
     return () => clearInterval(iv);
   }, []);
 
+  // Accent (mavzu) rangini CSS o'zgaruvchilariga qo'llaymiz
+  useEffect(() => {
+    const palette: Record<string, { hex: string; rgb: string; dark: string; deep: string }> = {
+      green: { hex: '#7ee61a', rgb: '126, 230, 26', dark: '#4e9a0b', deep: '#10250a' },
+      blue: { hex: '#38bdf8', rgb: '56, 189, 248', dark: '#0284c7', deep: '#082f49' },
+      purple: { hex: '#a78bfa', rgb: '167, 139, 250', dark: '#7c3aed', deep: '#2e1065' },
+      pink: { hex: '#f472b6', rgb: '244, 114, 182', dark: '#db2777', deep: '#500724' },
+      orange: { hex: '#fb923c', rgb: '251, 146, 60', dark: '#ea580c', deep: '#431407' },
+    };
+    const p = palette[settings.accent || 'green'];
+    const root = document.documentElement.style;
+    root.setProperty('--ws-accent', p.hex);
+    root.setProperty('--ws-accent-rgb', p.rgb);
+    root.setProperty('--ws-accent-dark', p.dark);
+    root.setProperty('--ws-accent-deep', p.deep);
+  }, [settings.accent]);
+
   const handleUpdateSettings = (newSettings: Partial<UserSettings>) => {
     setSettings(prev => ({ ...prev, ...newSettings }));
   };

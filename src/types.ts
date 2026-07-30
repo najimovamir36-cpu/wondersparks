@@ -72,6 +72,7 @@ export interface UserSettings {
   highContrast: boolean;
   dyslexicFont: boolean;
   fontScale?: 'sm' | 'md' | 'lg';
+  accent?: 'green' | 'blue' | 'purple' | 'pink' | 'orange';
 }
 
 export interface CuriosityFact {
